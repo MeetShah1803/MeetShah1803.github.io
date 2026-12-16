@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meet Shah</title>
+<meta name="claude:search" content="A personal portfolio website for a mechatronics and robotics engineer, with a circular portrait, contact links, filterable robotics and hardware projects, two live demos (an inverse kinematics arm and a particle filter), detailed project case studies with figures and results, research, experience, skills and education. Clean white single-column layout in a grotesk font with teal accents, like an engineer's personal homepage or online CV.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1517);--ink:light-dark(#141218,#f2fbfb);--body:light-dark(#31252a,#dcebec);--mute:light-dark(#6a6670,#9fb3b6);
+--line:light-dark(#d5e6e8,#24383c);--line2:light-dark(#a6c8cc,#3b5a5f);--acc:light-dark(#06636f,#51e2f5);--btn:light-dark(#0b7a84,#0b7a84);
+--soft:light-dark(#effafa,#132225);--ring:#51c6cf;--hl:light-dark(#edf756,#edf756);--pink:light-dark(#a83a52,#ffa8b6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.6 "Space Grotesk",ui-sans-serif,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+h1,h3{color:var(--ink);margin:0;font-weight:700}
+h1{font-size:clamp(34px,5vw,46px);letter-spacing:-.025em;line-height:1.1}
+h3{font-size:clamp(21px,2.6vw,26px);letter-spacing:-.025em;line-height:1.35;font-weight:400}
+h3 b{font-weight:700}
+.wrap{max-width:64rem;margin:0 auto;padding:0 max(24px,4vw)}
+.mono{font-family:"Space Mono",ui-monospace,monospace}
+/* hero */
+.hero{display:grid;grid-template-columns:176px minmax(0,1fr);gap:28px 40px;padding:40px 0 28px}
+@media(max-width:680px){.hero{grid-template-columns:minmax(0,1fr)}.av{width:140px!important;height:140px!important}}
+.av{width:176px;height:176px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px var(--bg),0 0 0 5px var(--ring);background:linear-gradient(160deg,#0b7a84,#06222e);display:grid;place-items:center;color:#fff;font-size:48px;font-weight:700;position:relative}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}.av:hover img{transform:scale(1.05)}
+.role{color:var(--mute);margin:6px 0 16px}
+.tagline{color:var(--ink);font-size:clamp(17px,2vw,19px);font-weight:600;line-height:1.45;margin:0 0 14px;max-width:36em}
+.intro{color:var(--mute);margin:0 0 14px;max-width:40em}
+.paper{border-left:3px solid var(--line2);padding:2px 0 2px 12px;color:var(--mute);font-size:14.5px;max-width:40em;margin:0 0 18px}
+.paper b{color:var(--ink)}
+.links{display:flex;flex-wrap:wrap;gap:6px 0;font-size:14.5px}
+.links a{display:inline-flex;align-items:center;gap:7px;padding:2px 12px;border-left:1px solid var(--line)}
+.links a:first-child{padding-left:0;border-left:0}
+.links svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2}
+.card{border:1px solid var(--line2);border-radius:8px;padding:14px 16px;max-width:360px;margin-top:22px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.card .top{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-bottom:10px}.card .top b{color:var(--ink)}
+.kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kpi div{background:var(--soft);border-radius:6px;padding:8px 10px}
+.kpi b{display:block;color:var(--acc);font-size:22px;line-height:1.1}.kpi span{font-size:12.5px;color:var(--mute)}
+/* tabs */
+.tabs{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:4px;overflow-x:auto}
+.tabs a{flex:none;color:var(--mute);padding:14px 16px;font-size:15px;border-bottom:2px solid transparent;text-decoration:none}
+.tabs a:hover{color:var(--ink)}.tabs a.on{color:var(--ink);font-weight:600;border-color:var(--acc)}
+/* sections */
+section{padding:44px 0 8px}
+.sh{display:flex;align-items:center;gap:16px;margin:0 0 26px;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.sh::after{content:"";flex:1;height:1px;background:var(--line)}
+/* filters */
+.fbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.fbar .scroll{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 100%}
+.fbar button{flex:none;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:var(--soft);color:var(--acc);font:500 13.5px "Space Grotesk",sans-serif;cursor:pointer}
+.fbar button[aria-pressed=true]{background:var(--btn);color:#fff;border-color:var(--btn)}
+.fbar input{flex:1 1 100%;max-width:420px;min-height:40px;border-radius:6px;border:1px solid var(--line2);background:var(--bg);color:var(--ink);padding:0 12px;font:16px "Space Grotesk",sans-serif}
+.count{color:var(--mute);font-size:13px;margin:0 0 18px}
+/* projects */
+.pc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;padding:0 0 36px;margin:0 0 36px;border-bottom:1px solid var(--line)}
+@media(max-width:760px){.pc{grid-template-columns:minmax(0,1fr);gap:18px}}
+.vis{width:100%;aspect-ratio:16/10;border-radius:6px;background:var(--soft);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.06);transition:transform .25s}
+.pc:hover .vis{transform:translateY(-3px)}
+.vis svg{width:72%;height:72%}.vis.big svg{width:100%;height:100%}
+.meta{display:flex;align-items:center;gap:12px;margin:12px 0 14px;font-size:14px;color:var(--mute)}
+.pill{background:var(--soft);color:var(--acc);border:1px solid var(--line2);border-radius:999px;padding:1px 10px;font-size:13px}
+.pc p{color:var(--mute);margin:0 0 14px}
+.nums{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.nums span{font-size:13px;background:var(--soft);border-radius:4px;padding:2px 8px;color:var(--body)}.nums b{color:var(--acc)}
+.stack{font:12.5px/1.6 "Space Mono",ui-monospace,monospace;color:var(--mute);margin-bottom:14px}
+details{margin:0 0 16px;font-size:15px}
+summary{cursor:pointer;color:var(--acc);font-weight:500;min-height:32px}
+details ul{margin:8px 0 0;padding-left:18px;color:var(--body)}details li{margin-bottom:4px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.b1,.b2{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 20px;border-radius:6px;font-size:14.5px;font-weight:500}
+.b1{background:var(--btn);color:#fff}.b2{border:1px solid var(--line2);color:var(--acc)}
+.b1:hover,.b2:hover{text-decoration:none;filter:brightness(1.08)}
+.also{display:grid;gap:0}
+.also div{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+@media(max-width:600px){.also div{grid-template-columns:minmax(0,1fr);gap:4px}}
+.also b{color:var(--ink)}.also small{color:var(--mute);display:block}
+/* demos */
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+@media(max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.demo h4{color:var(--ink);font-size:19px;margin:0 0 4px}.demo p{color:var(--mute);font-size:14.5px;margin:0 0 12px}
+.demo canvas{width:100%;display:block;border-radius:6px;border:1px solid var(--line);background:var(--soft);touch-action:none;cursor:crosshair}
+.read{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px;font-size:13.5px;color:var(--mute)}
+.read b{color:var(--acc)}
+.mini{min-height:36px;padding:0 14px;border-radius:6px;border:1px solid var(--line2);background:var(--bg);color:var(--acc);font:500 13.5px "Space Grotesk",sans-serif;cursor:pointer}
+/* research / experience */
+.paperc{border:1px solid var(--line2);border-radius:8px;padding:20px 22px}
+.paperc p{color:var(--mute);margin:10px 0}
+.xp{padding:0 0 22px;margin:0 0 22px;border-bottom:1px solid var(--line)}
+.xp .hd{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px}
+.xp h4{color:var(--ink);font-size:19px;margin:0}.xp .when{color:var(--mute);font-size:14px}
+.xp .org{color:var(--acc);font-size:15px;margin:2px 0 8px}
+.xp ul{margin:0;padding-left:18px;color:var(--mute)}
+/* about */
+.bio{color:var(--mute);max-width:44em;margin:0 0 24px}
+.skrow{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+@media(max-width:600px){.skrow{grid-template-columns:minmax(0,1fr)}}
+.skrow b{color:var(--ink);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:3px 9px;font:13px "Space Mono",monospace;color:var(--body);cursor:pointer}
+.chips button:hover{border-color:var(--btn);color:var(--acc)}
+.tl div{display:grid;grid-template-columns:minmax(0,120px) minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+@media(max-width:520px){.tl div{grid-template-columns:minmax(0,1fr);gap:2px}}
+.tl b{font-family:"Space Mono",monospace;font-size:13px;color:var(--mute);font-weight:400}
+.tl strong{color:var(--ink)}
+figure{margin:0}
+.ph{display:block;padding:0;background:#000}.ph video,.ph img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
+.th{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.th button{flex:0 0 auto;width:72px;height:54px;padding:0;border:1px solid var(--line);border-radius:4px;overflow:hidden;cursor:zoom-in;background:var(--soft)}
+.th img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .2s}.th button:hover img{transform:scale(1.08)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:18px}
+.gal button,.gal video{display:block;width:100%;aspect-ratio:4/3;padding:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#000;cursor:zoom-in}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}.gal button:hover img{transform:scale(1.05)}
+.gal video{object-fit:cover;cursor:auto}
+figcaption{font-style:italic;color:var(--mute);font-size:13.5px;margin-top:6px}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(10,14,16,.9);display:grid;place-items:center;padding:24px;grid-template-rows:minmax(0,1fr) auto}
+.lb[hidden]{display:none}
+.lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px}
+.lb p{color:#eee;font-style:italic;margin:10px 0 0;text-align:center}
+.lb .x{position:absolute;top:12px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#111;font-size:26px;cursor:pointer}
+/* case studies */
+body.reading header.hero,body.reading .tabs,body.reading main{display:none}
+.case{padding:32px 0 20px;max-width:52rem}
+.back{display:inline-block;margin-bottom:22px;font-size:15px}
+.ct{font-size:clamp(28px,4.4vw,42px);font-weight:400;line-height:1.15}.ct b{font-weight:700}
+.facts{display:grid;gap:0;margin:22px 0;border-top:1px solid var(--line)}
+.facts div{display:grid;grid-template-columns:minmax(0,120px) minmax(0,1fr);gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
+@media(max-width:560px){.facts div{grid-template-columns:minmax(0,1fr);gap:2px}}
+.facts dt{color:var(--mute);font-size:14px}.facts dd{margin:0;color:var(--ink)}
+.ckpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px;margin:0 0 36px}
+.ckpi div{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:12px 14px}
+.ckpi b{display:block;color:var(--acc);font-size:26px;line-height:1.1}.ckpi span{font-size:13px;color:var(--mute)}
+.case .sh{margin-top:40px}
+.case p,.case li{color:var(--body);max-width:44em}.case li{margin-bottom:6px}
+.case table{border-collapse:collapse;width:100%;font-size:14.5px;margin:12px 0 18px}
+.case th,.case td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.case th{color:var(--mute);font-weight:600;font-size:13.5px;background:var(--soft)}
+.scroll{overflow-x:auto}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin:16px 0 8px}
+.cf button{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--soft);cursor:zoom-in;aspect-ratio:4/3}
+.cf img{width:100%;height:100%;object-fit:contain;display:block;background:#fff}
+.cf.wide{margin:8px 0 12px}.cf video{width:100%;border-radius:6px;display:block;background:#000}
+.cnav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:48px;padding-top:20px;border-top:1px solid var(--line)}
+.cnav a{display:block;padding:10px 0;font-weight:500}
+footer{margin-top:48px;border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<div class="av"><span>MS</span><img src="photo.jpg" alt="Portrait of Meet Shah" onerror="this.remove()"></div>
+<div>
+<h1>Meet Shah</h1>
+<div class="role">Mechatronics &amp; Robotics Engineer · Brooklyn, New York</div>
+<p class="tagline">I build robots that learn from people and know where they are.</p>
+<p class="intro">M.S. in Mechatronics and Robotics at NYU Tandon. Right now: a LeKiwi mobile manipulator whose SO-101 arm learned to scoop, pour and drop from 350 human demonstrations, localized by a particle filter on ArUco markers. Recently placed 3rd in the hardware track at the NYU OpenAI Hackathon. Before NYU I led the electrical domain of a 40-person Formula Bharat EV team.</p>
+<div class="paper"><b>Paper:</b> <a href="#research">Proposed Bio-Battery for Energy Generation</a> · Published, JETIR vol. 10, June 2023</div>
+<div class="links">
+<a href="mailto:mts851@nyu.edu"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>mts851@nyu.edu</a>
+<a href="mailto:mshah1803@gmail.com"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>mshah1803@gmail.com</a>
+<a href="https://www.linkedin.com/in/meet-shah-628b68207/"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>LinkedIn</a>
+<a href="so101-lab/"><svg viewBox="0 0 24 24"><path d="M4 20h16M7 20v-4l5-3 3-6M15 7l3 2"/><circle cx="12" cy="13" r="1.5"/></svg>SO-101 build lab</a>
+</div>
+</div>
+</header>
+</div>
+
+<nav class="tabs" aria-label="Sections"><div class="wrap" id="tabs">
+<a href="#work" class="on">Work</a><a href="#demos">Try it</a><a href="#media">Media</a><a href="#research">Research</a><a href="#experience">Experience</a><a href="#about">About</a>
+</div></nav>
+
+<main class="wrap">
+<section id="work">
+<h2 class="sh">Projects and engineering work</h2>
+<div class="fbar"><div class="scroll" id="fl" role="group" aria-label="Filter projects"></div>
+<input id="fq" type="search" placeholder="Search projects or tools" aria-label="Search projects or tools"></div>
+<p class="count" id="fc"></p>
+<div id="projects"></div>
+<h2 class="sh">Also built</h2>
+<div class="also" id="also"></div>
+</section>
+
+<section id="demos">
+<h2 class="sh">Try it</h2>
+<div class="grid2">
+<div class="demo"><h4>Inverse kinematics</h4><p>Move your pointer or finger over the panel. The two-link arm solves its joint angles to reach it, like the SO-101's shoulder and elbow.</p>
+<canvas id="ik" height="300" aria-label="Two-link robot arm that follows the pointer"></canvas>
+<div class="read" id="ikr"></div></div>
+<div class="demo"><h4>Particle filter localization</h4><p>The robot (red triangle) drives a loop using drifting wheel odometry and sees wall markers within its camera view (lines). Dots are 600 guesses of its pose; the ring is the estimate. Tap anywhere in the room, or press Kidnap, to teleport the robot and watch the filter find it again.</p>
+<canvas id="pf" height="300" aria-label="Particle filter simulation of a robot localizing with markers"></canvas>
+<div class="read"><span id="pfr"></span><button class="mini" id="pfk">Kidnap robot</button><button class="mini" id="pfs">Scatter particles</button></div></div>
+</div>
+</section>
+
+<section id="media">
+<h2 class="sh">Media</h2>
+<div class="gal" id="gal"></div>
+</section>
+
+<section id="research">
+<h2 class="sh">Research</h2>
+<div class="paperc">
+<h3><b>Proposed Bio-Battery for Energy Generation</b></h3>
+<div class="meta"><span class="pill">Published</span><span>June 2023</span></div>
+<p>M. T. Shah. Journal of Emerging Technologies and Innovative Research (JETIR), vol. 10, no. 6, ISSN 2349-5162. A bio-battery built from organic materials to explore sustainable low-power energy generation and storage, evaluated through electrochemical testing, material selection and voltage-output analysis.</p>
+<div class="stack">Electrochemistry · Materials selection · Sustainable energy · Embedded power</div>
+</div>
+</section>
+
+<section id="experience">
+<h2 class="sh">Experience</h2>
+<div id="exp"></div>
+</section>
+
+<section id="about">
+<h2 class="sh">About</h2>
+<p class="bio">I'm a mechatronics engineer from Mumbai, now in Brooklyn for my master's at NYU Tandon. I like owning the whole stack: CAD and 3D printing, electronics and wiring, ROS 2, and the learning that makes the robot useful. I speak English, Hindi, Gujarati and Marathi.</p>
+<h2 class="sh">Skills</h2>
+<p class="count">Tap a skill to see the projects where I used it.</p>
+<div id="sk"></div>
+<h2 class="sh" style="margin-top:40px">Education</h2>
+<div class="tl">
+<div><b>2026 – now</b><span><strong>M.S. Mechatronics and Robotics</strong><br>New York University, Tandon School of Engineering · Foundations of Robotics, Mathematics for Robotics</span></div>
+<div><b>2021 – 2025</b><span><strong>B.E. Mechanical &amp; Mechatronics Engineering (Additive Manufacturing)</strong><br>Thakur College of Engineering and Technology, University of Mumbai · CGPA 8.58/10</span></div>
+</div>
+<h2 class="sh" style="margin-top:40px">Honors and certifications</h2>
+<div class="tl" id="hon"></div>
+</section>
+</main>
+<div class="wrap" id="cases"><article class="case" id="case-lekiwi" hidden>
+<a class="back" href="#work">← All projects</a>
+<h1 class="ct"><b>LeKiwi + SO-101:</b> a planting assistant that learned from 350 human demonstrations</h1>
+<div class="meta"><span class="pill">Completed</span><span>NYU Tandon · ROB-GY 6003 Foundations of Robotics · Fall 2026</span></div>
+<dl class="facts"><div><dt>Team</dt><dd>Team 18: Uzoma Peters, Meet Shah, Kimberly Camañero</dd></div><div><dt>My role</dt><dd>Teleoperated and recorded the demonstrations; designed and 3D-printed the scoops</dd></div><div><dt>Tools</dt><dd class="stack">LeRobot · ACT · PyTorch · ResNet-18 · SO-101 · LeKiwi · Python · 3D printing</dd></div></dl>
+<div class="ckpi"><div><b>72%</b><span>full chains with no hand-off (13 of 18)</span></div><div><b>350</b><span>teleoperated demonstrations</span></div><div><b>60,354</b><span>frames at 30 fps</span></div><div><b>28 s</b><span>for a clean chain</span></div></div>
+<h2 class="sh">The problem</h2><p>Small farms still plant by hand. Every plant needs the same steps: soil, seed and water placed one at a time, with hours of bending and kneeling. Planting machines exist, but they are built for long uniform rows on big fields and are too costly for a grower who plants a little at a time. Small growers have nothing in between.</p><p>We asked whether a low-cost robot arm could learn those steps just by watching people do them.</p><figure class="cf wide"><video src="media/lekiwi_scoop_pour_drop.mp4" poster="media/lekiwi_poster.jpg" controls muted playsinline preload="none"></video><figcaption>One full chain on the real robot: scoop, pour into the white box, drop the scoop in the brown box</figcaption></figure><h2 class="sh">The robot and the task</h2><p>A LeKiwi robot carries a 6-joint SO-101 arm. One camera on the base looks forward and one rides on the gripper. A scoop holding a packet of soil, seed or water sits on a taped spot in front of the robot, with a white planting box on one side and a brown box for used scoops on the other. The task is three skills chained together:</p><ol><li><b>Scoop.</b> Find the scoop, reach and close the gripper on its handle, then lift it level.</li><li><b>Pour.</b> Turn 110° and tip the packet into the white box.</li><li><b>Drop.</b> Turn 75° the other way and release the scoop into the brown box.</li></ol><div class="cgrid"><figure class="cf"><button data-full="media/lekiwi_scene.jpg" data-cap="Test scene: robot, scoop and the two boxes"><img src="media/lekiwi_scene.jpg" alt="Test scene: robot, scoop and the two boxes" loading="lazy"></button><figcaption>Test scene: robot, scoop and the two boxes</figcaption></figure><figure class="cf"><button data-full="media/lekiwi_frames.jpg" data-cap="SO-101 joint frames"><img src="media/lekiwi_frames.jpg" alt="SO-101 joint frames" loading="lazy"></button><figcaption>SO-101 joint frames</figcaption></figure><figure class="cf"><button data-full="media/lekiwi_cams.jpg" data-cap="Synchronized front and wrist cameras"><img src="media/lekiwi_cams.jpg" alt="Synchronized front and wrist cameras" loading="lazy"></button><figcaption>Synchronized front and wrist cameras</figcaption></figure></div><h2 class="sh">Why imitation learning, and why ACT</h2><p>We weighed three approaches. Hand-coded joint paths only work if the scoop is always in exactly the same place; a few millimetres off and the gripper misses the handle. Detecting the scoop and planning a grasp needs camera calibration, a reliable detector and a grasp model for a tiny handle, which was too heavy for the timeline. Learning from demonstrations lets us show the robot the task through teleoperation and train a network that maps camera images and joint angles straight to joint commands.</p><p>We chose the <b>Action Chunking Transformer (ACT)</b> because it was built for fine manipulation on low-cost arms from a small number of demonstrations. It predicts chunks of actions, so small errors add up more slowly, and the arm can keep moving while a slow CPU computes the next plan. It also ships in LeRobot, the same library we used to record data and drive the robot.</p><h2 class="sh">Data: 350 demonstrations</h2><p>I drove the follower arm with a second SO-101 as a leader and recorded images from both cameras, joint angles and commands at 30 fps in LeRobot. We trained one ACT model per skill on a GPU machine, then copied the models to the robot laptop to run on CPU.</p><div class="scroll"><table><thead><tr><th>Skill</th><th>Demos</th><th>Frames</th><th>Training steps</th></tr></thead><tbody><tr><td>Scoop (soil packet)</td><td>100</td><td>29,020</td><td>20,000</td></tr><tr><td>Pour (soil, water, seed)</td><td>200</td><td>25,319</td><td>15,000</td></tr><tr><td>Drop</td><td>50</td><td>6,015</td><td>8,000</td></tr><tr><td><b>Total</b></td><td><b>350</b></td><td><b>60,354</b></td><td></td></tr></tbody></table></div><p>Each model sees both 640×480 camera images through a ResNet-18 backbone plus 9 joint values (6 arm joints and 3 base wheels, which stay at zero here). A 4-layer transformer encoder mixes image and joint tokens, and a decoder outputs the next 100 joint commands at once: 3.3 seconds of motion. Batch size was 16.</p><h2 class="sh">A controller that keeps the arm smooth on a laptop CPU</h2><p>One prediction takes about 0.4 s on the laptop, but the arm needs a new command every 33 ms. Our controller runs inference in a background thread once a second and blends each new 100-step plan into the old one over 10 steps, so the arm never stops or jerks.</p><ul><li><b>Grasp detection:</b> a grasp counts when the jaws have stopped on something for 0.5 s (15 steps) while the model is still commanding them closed.</li><li><b>Scripted lift:</b> after the grasp, the arm follows the lift path of one demonstration, 1.5× slower, so the packet stays in the scoop.</li><li><b>Turning and reaching:</b> a pan offset turns the pour 110° and the drop 75°, with a 28° elbow correction so the pour reaches the box.</li><li><b>Hardware protection:</b> joints move at most 6° per step, and the gripper command may lead the real jaws by only 5°, which caps the squeeze.</li><li><b>Loop mode:</b> the front camera watches the floor and starts the next chain by itself when a new scoop is put down and the view is still for 4 s.</li></ul><div class="cgrid"><figure class="cf"><button data-full="media/lekiwi_timeline.jpg" data-cap="Controller timing: plans every second, blended into a 30 Hz command stream"><img src="media/lekiwi_timeline.jpg" alt="Controller timing: plans every second, blended into a 30 Hz command stream" loading="lazy"></button><figcaption>Controller timing: plans every second, blended into a 30 Hz command stream</figcaption></figure><figure class="cf"><button data-full="media/lekiwi_chain.jpg" data-cap="One chain, step by step, with stage time limits"><img src="media/lekiwi_chain.jpg" alt="One chain, step by step, with stage time limits" loading="lazy"></button><figcaption>One chain, step by step, with stage time limits</figcaption></figure></div><h2 class="sh">Results</h2><p>We tested in a bedroom the models had never seen (wooden floor, window light), compared with the carpeted lab they were trained in. Results come from the automatic run logs of 8 December 2026; a try the operator stopped counts as a failure.</p><div class="scroll"><table><thead><tr><th>Stage</th><th>Tries</th><th>Succeeded</th><th>Rate</th></tr></thead><tbody><tr><td>Scoop grasp</td><td>45</td><td>16</td><td>36%</td></tr><tr><td>Pour</td><td>16</td><td>13</td><td>81%</td></tr><tr><td>Drop</td><td>13</td><td>13</td><td>100%</td></tr><tr><td><b>Full chain</b></td><td><b>18</b></td><td><b>13</b></td><td><b>72%</b></td></tr></tbody></table></div><p>All three packet types (soil, seed and water) completed the chain. Every successful grasp landed between 3.8 and 5.7 s (mean 5.0 s): grasps happen early or not at all. On a miss, the jaws close on air and the model does not recover by itself.</p><div class="cgrid"><figure class="cf"><button data-full="media/lekiwi_results.jpg" data-cap="Tries per skill: the grasp is the bottleneck"><img src="media/lekiwi_results.jpg" alt="Tries per skill: the grasp is the bottleneck" loading="lazy"></button><figcaption>Tries per skill: the grasp is the bottleneck</figcaption></figure><figure class="cf"><button data-full="media/lekiwi_pour.jpg" data-cap="Pour into the planting box"><img src="media/lekiwi_pour.jpg" alt="Pour into the planting box" loading="lazy"></button><figcaption>Pour into the planting box</figcaption></figure><figure class="cf"><button data-full="media/lekiwi_scoop.jpg" data-cap="Scoop grasp from the wrist camera"><img src="media/lekiwi_scoop.jpg" alt="Scoop grasp from the wrist camera" loading="lazy"></button><figcaption>Scoop grasp from the wrist camera</figcaption></figure></div><h2 class="sh">What broke, and what we did</h2><div class="scroll"><table><thead><tr><th>What went wrong</th><th>What we did</th></tr></thead><tbody><tr><td>In the new room the scoop model could grasp but not lift</td><td>Scripted lift that follows a demonstration path, 1.5× slower</td></tr><tr><td>Turned to the side, the drop model failed</td><td>Replayed a recorded drop, turned 75°</td></tr><tr><td>A full-force close snapped a 3D-printed scoop's neck</td><td>Capped how hard the gripper can squeeze</td></tr></tbody></table></div><p>We also checked whether arm pose explained the misses. Hits matched the demonstrations, while misses leaned further forward with a straighter arm, but the groups overlapped. An elbow offset of −8° moved the pose back to the hit values, yet all 3 tries still missed, so pose alone does not explain the misses.</p><h2 class="sh">Honest limits</h2><ul><li>The grasp is unreliable in a new room: 36% per try.</li><li>Only part of the task is learned. Reach, grasp and pour are the model; the lift is scripted and the turned drop replays one demonstration.</li><li>The evaluation is small: 18 chains, one session, one room, one operator.</li><li>The scoop model saw only the soil scoop, in one lab. The base never moves in this task.</li></ul><h2 class="sh">What I learned</h2><p>A model trained in one room can be fragile in another, and small, well-placed engineering fixes can rescue it. Recording the demonstrations myself made it clear that data quality matters as much as the model. The next step is to retrain the scoop model with demonstrations from the new environment.</p>
+<div class="cnav" data-me="lekiwi"></div>
+</article>
+<article class="case" id="case-pf" hidden>
+<a class="back" href="#work">← All projects</a>
+<h1 class="ct"><b>Particle filter:</b> localizing LeKiwi with ArUco markers and wheel odometry</h1>
+<div class="meta"><span class="pill">Completed</span><span>NYU Tandon · ROB-GY 6003 Foundations of Robotics, Assignment 4 · Fall 2026</span></div>
+<dl class="facts"><div><dt>Team</dt><dd>Team 18: Uzoma Peters, Meet Shah, Kimberly Camañero</dd></div><div><dt>My role</dt><dd>Co-author of the report</dd></div><div><dt>Tools</dt><dd class="stack">ROS 2 · MuJoCo · Gazebo · RViz · OpenCV ArUco · Python · NumPy</dd></div></dl>
+<div class="ckpi"><div><b>2,000</b><span>particles</span></div><div><b>≤43 mm</b><span>marker range error to 3 m</span></div><div><b>7.4 cm</b><span>mean error on a 1.1 m circle (sim)</span></div><div><b>37 mm</b><span>best real-robot error at a taped spot</span></div></div>
+<h2 class="sh">The problem</h2><p>A robot has to know where it is before it can do anything in a room. Wheel odometry is smooth and fast, but a small error in wheel radius or a little slip gets compounded, so the estimate drifts without bound. Landmarks with known positions give absolute measurements that do not drift, but each one is noisy and, on its own, fits several poses.</p><p>A particle filter (Monte Carlo localization) combines the two. It holds the belief as a cloud of weighted guesses, moves them with odometry and re-weights them by how well each explains the markers the camera sees. Because the cloud can take any shape, it can hold several hypotheses, recover from an unknown start and handle nonlinear camera geometry without linearising.</p><figure class="cf wide"><video src="media/lekiwi_localization.mp4" poster="media/pf_poster.jpg" controls muted playsinline preload="none"></video><figcaption>The filter running on the real LeKiwi in the classroom</figcaption></figure><h2 class="sh">Step 1: calibrate the camera</h2><p>We calibrated the robot's own camera with Zhang's method in OpenCV, using 24 pictures of an 11×8 checkerboard with 25 mm squares at 640×480.</p><div class="scroll"><table><thead><tr><th>Quantity</th><th>Value</th></tr></thead><tbody><tr><td>Focal lengths fx, fy</td><td>306.49 px, 306.02 px</td></tr><tr><td>Principal point</td><td>332.64 px, 271.55 px</td></tr><tr><td>RMS reprojection error</td><td>0.50 px</td></tr><tr><td>Field of view</td><td>92.4° × 75.8°</td></tr></tbody></table></div><div class="cgrid"><figure class="cf"><button data-full="media/pf_calib.jpg" data-cap="One of 24 calibration pictures with 70 detected corners"><img src="media/pf_calib.jpg" alt="One of 24 calibration pictures with 70 detected corners" loading="lazy"></button><figcaption>One of 24 calibration pictures with 70 detected corners</figcaption></figure><figure class="cf"><button data-full="media/pf_map.jpg" data-cap="Classroom marker map; arrows show which way each marker faces"><img src="media/pf_map.jpg" alt="Classroom marker map; arrows show which way each marker faces" loading="lazy"></button><figcaption>Classroom marker map; arrows show which way each marker faces</figcaption></figure></div><h2 class="sh">Step 2: measure the markers</h2><p>Markers come from the 4×4 ArUco dictionary. OpenCV finds each marker's four corners with sub-pixel refinement and solves its pose with the IPPE method for planar squares. From each pose we take <b>range</b>, <b>bearing</b> and <b>facing</b>. Facing is what removes the ambiguity of a single marker: with only range and bearing, every pose on a circle around the marker fits.</p><p>To test the detector, we fixed a 215.9 mm marker at lens height and recorded 200 detections at every 0.5 m from 0.5 to 6 m.</p><ul><li>From 0.5 to 3 m the distance was within <b>43 mm (2.9%)</b> of the tape measure, with a mean absolute error of 25 mm.</li><li>The scatter grew from 0.2 mm at 0.5 m to 26 mm at 3 m, because a distant marker spans fewer pixels.</li><li>Detection was 100% out to 4.5 m, then 90%, 61% and 10% at 5, 5.5 and 6 m, where the marker is only about 11 to 15 px wide. The limit is image resolution, not the code.</li></ul><div class="cgrid"><figure class="cf"><button data-full="media/pf_dist.jpg" data-cap="Detected vs tape-measured distance, and error ±1 std"><img src="media/pf_dist.jpg" alt="Detected vs tape-measured distance, and error ±1 std" loading="lazy"></button><figcaption>Detected vs tape-measured distance, and error ±1 std</figcaption></figure><figure class="cf"><button data-full="media/pf_rate.jpg" data-cap="Detection rate vs distance, with marker width in pixels"><img src="media/pf_rate.jpg" alt="Detection rate vs distance, with marker width in pixels" loading="lazy"></button><figcaption>Detection rate vs distance, with marker width in pixels</figcaption></figure></div><h2 class="sh">Step 3: the filter</h2><ul><li><b>Predict:</b> each odometry step moves every particle by the measured motion plus Gaussian noise that grows with the step (10% of translation and rotation, with small floors so the cloud never collapses).</li><li><b>Correct:</b> for each marker in view, compare the measured range, bearing and facing with what the particle would expect from the map. Errors are capped at 3 standard deviations, so one wrong detection (such as a flipped marker) cannot zero out a good particle. Weights are computed in log space to avoid underflow.</li><li><b>Resample:</b> when the effective number of particles drops below half, low-variance resampling redraws them; each is jittered by 1 cm and 0.01 rad, and 1% are replaced with random poses so the filter can recover if it is ever wrong.</li><li><b>Update only after real motion</b> (2 cm, 0.03 rad or 1 s): consecutive frames of a still robot share the same error, and using all of them makes the filter overconfident.</li></ul><h2 class="sh">Results in simulation</h2><div class="scroll"><table><thead><tr><th></th><th>Square run</th><th>Circle run</th></tr></thead><tbody><tr><td>Mean / median position error</td><td>22.5 / 21.1 cm</td><td>7.4 / 6.8 cm</td></tr><tr><td>Maximum position error</td><td>45.7 cm</td><td>16.0 cm</td></tr><tr><td>Mean heading error</td><td>3.5°</td><td>1.6°</td></tr><tr><td>Particle spread</td><td>3.6 × 3.3 cm</td><td>3.8 × 3.7 cm</td></tr></tbody></table></div><p>On the square, the filter started from an unknown pose 46 cm and 7° off. While the robot stood still nothing spread the particles; once it drove and turned, the error fell from 40 cm to below 10 cm between 43 and 50 s. On the circle it tracked the path within 1 to 13 cm, with the worst moments when only one or two markers were in view. The key property: the filter's error stays bounded by the markers, while odometry error only grows with distance.</p><div class="cgrid"><figure class="cf"><button data-full="media/pf_circle.jpg" data-cap="Circle run: path, particle spread and error"><img src="media/pf_circle.jpg" alt="Circle run: path, particle spread and error" loading="lazy"></button><figcaption>Circle run: path, particle spread and error</figcaption></figure><figure class="cf"><button data-full="media/pf_square.jpg" data-cap="Square run from an unknown start"><img src="media/pf_square.jpg" alt="Square run from an unknown start" loading="lazy"></button><figcaption>Square run from an unknown start</figcaption></figure><figure class="cf"><button data-full="media/pf_gazebo.jpg" data-cap="Testing in simulation"><img src="media/pf_gazebo.jpg" alt="Testing in simulation" loading="lazy"></button><figcaption>Testing in simulation</figcaption></figure></div><h2 class="sh">Results on the real robot</h2><p>We taped four spots on the classroom floor and parked the robot over each for 10 s. With a nearby marker in view, the error was <b>37 mm and 96 mm</b>. At two spots where only a single distant marker was visible, the estimate was 0.63 m and 3.6 m off.</p><p>The cause was the map, not the filter: a tape-measure check showed marker 4 had moved 11.4 cm since the map was built. Sightings projected through the estimated pose had medians from 7.8 cm (marker 1) to 3.8 m (marker 2). A filter is only as good as its map.</p><div class="cgrid"><figure class="cf"><button data-full="media/pf_real.jpg" data-cap="Tape-measured spots vs filter estimates"><img src="media/pf_real.jpg" alt="Tape-measured spots vs filter estimates" loading="lazy"></button><figcaption>Tape-measured spots vs filter estimates</figcaption></figure><figure class="cf"><button data-full="media/pf_robot.jpg" data-cap="LeKiwi driving toward a marker"><img src="media/pf_robot.jpg" alt="LeKiwi driving toward a marker" loading="lazy"></button><figcaption>LeKiwi driving toward a marker</figcaption></figure><figure class="cf"><button data-full="media/pf_rviz.jpg" data-cap="Marker detection in RViz"><img src="media/pf_rviz.jpg" alt="Marker detection in RViz" loading="lazy"></button><figcaption>Marker detection in RViz</figcaption></figure></div><h2 class="sh">What I learned and what's next</h2><ul><li>Keep at least two markers in view; a single distant marker leaves the pose ambiguous.</li><li>Rebuild and verify the map before trusting the filter.</li><li>Add a recovery mode (augmented MCL) so the robot can find itself after it gets lost.</li></ul>
+<div class="cnav" data-me="pf"></div>
+</article>
+<article class="case" id="case-vawt" hidden>
+<a class="back" href="#work">← All projects</a>
+<h1 class="ct"><b>Helical VAWT:</b> Bayesian optimisation of a helical wind turbine</h1>
+<div class="meta"><span class="pill">Completed</span><span>NYU Tandon · Data-driven and computational design · Fall 2026</span></div>
+<dl class="facts"><div><dt>Team</dt><dd>Group 5: Meet Shah, Aditya Saravanagupta, Mourya Tatineni</dd></div><div><dt>My role</dt><dd>Co-author of the study and report</dd></div><div><dt>Tools</dt><dd class="stack">SolidWorks · Python · QBlade · Gaussian processes · Bayesian optimisation · Sobol sampling · Morris sensitivity · ANSYS Fluent</dd></div></dl>
+<div class="ckpi"><div><b>389</b><span>designs proposed, 334 valid</span></div><div><b>+17.9%</b><span>power of best 2-blade design vs baseline (QBlade)</span></div><div><b>−40%</b><span>torque ripple, 3-blade balanced design (Fluent)</span></div><div><b>~72</b><span>worker-hours of QBlade runs</span></div></div>
+<h2 class="sh">The question</h2><p>Which helical rotor delivers more shaft power with less torque ripple at 6 m/s, inside a fixed space? Torque ripple, the swing between the highest and lowest shaft torque in one turn, fatigues the shaft and its connections. Helical blades spread the load over each turn, but a blade can also cross the wake of another, so performance is hard to predict from shape alone. Ten settings for each of five inputs and three blade counts would already be 300,000 combinations.</p><div class="cgrid"><figure class="cf"><button data-full="media/vawt_solidworks.jpg" data-cap="Baseline: three blades, 410 mm span, 123° sweep"><img src="media/vawt_solidworks.jpg" alt="Baseline: three blades, 410 mm span, 123° sweep" loading="lazy"></button><figcaption>Baseline: three blades, 410 mm span, 123° sweep</figcaption></figure><figure class="cf"><button data-full="media/vawt_wake.jpg" data-cap="Fluent: slower air in the wake and vortices around the blades"><img src="media/vawt_wake.jpg" alt="Fluent: slower air in the wake and vortices around the blades" loading="lazy"></button><figcaption>Fluent: slower air in the wake and vortices around the blades</figcaption></figure></div><h2 class="sh">A parametric rotor</h2><p>We rebuilt the blade from the SolidWorks baseline: three profiles placed along a helix, lofted into a surface, patterned around the shaft and trimmed at the arms. Five inputs control each rotor:</p><div class="scroll"><table><thead><tr><th>Input</th><th>Range</th></tr></thead><tbody><tr><td>Guide radius</td><td>110 to 130 mm</td></tr><tr><td>Total twist</td><td>90° to 150°</td></tr><tr><td>Twist distribution</td><td>−0.4 to 0.4 (0 = uniform)</td></tr><tr><td>Chord (width) scale</td><td>0.8 to 1.2</td></tr><tr><td>Thickness-ratio scale</td><td>0.8 to 1.2</td></tr></tbody></table></div><p>Blade height was fixed at 410 mm and the outer radius capped at 137.97 mm. Of 192 initial Sobol designs (64 per blade count), 177 passed the geometry checks.</p><div class="cgrid"><figure class="cf"><button data-full="media/vawt_nurbs.jpg" data-cap="Reconstructed helical blade and its sections"><img src="media/vawt_nurbs.jpg" alt="Reconstructed helical blade and its sections" loading="lazy"></button><figcaption>Reconstructed helical blade and its sections</figcaption></figure></div><h2 class="sh">Fast screening in QBlade, checks in Fluent</h2><p>A full CFD mesh per rotor was too expensive, so QBlade, a lifting-line free-vortex wake simulator, screened every design: 24 turns at tip-speed ratios 1.00, 1.25 and 1.50, averaging power and ripple over the last three turns, with a convergence check on each. A median run took 11.5 minutes; two workers spent 71.8 worker-hours in total.</p><h2 class="sh">Bayesian optimisation</h2><p>For each blade count we fitted two Gaussian processes: one predicting power coefficient Cp and one predicting ripple ΔCq. Each round generated 4,096 Sobol candidates plus 512 local variations around the best designs, screened them by radius, and picked QBlade runs by expected improvement weighted by feasibility. Three priorities (power, balanced and smooth, with power weights 1, 0.5 and 0.2) times three blade counts gave nine searches, refitted after every batch through 23 rounds.</p><div class="scroll"><table><thead><tr><th>Blades</th><th>Best initial Cp</th><th>Best after BO</th><th>Gain</th><th>Peak round</th></tr></thead><tbody><tr><td>2</td><td>0.3343</td><td>0.3409</td><td>+0.0067</td><td>2</td></tr><tr><td>3</td><td>0.3147</td><td>0.3254</td><td>+0.0107</td><td>8</td></tr><tr><td>4</td><td>0.2880</td><td>0.3063</td><td>+0.0182</td><td>18</td></tr></tbody></table></div><p>The original rotor averaged Cp 0.2892. Two and three blades beat it in the initial sample; four blades needed the search to get there, and gained the most from it.</p><div class="cgrid"><figure class="cf"><button data-full="media/vawt_progress.jpg" data-cap="Best power coefficient by optimisation round"><img src="media/vawt_progress.jpg" alt="Best power coefficient by optimisation round" loading="lazy"></button><figcaption>Best power coefficient by optimisation round</figcaption></figure><figure class="cf"><button data-full="media/vawt_tradeoff.jpg" data-cap="Power vs torque ripple for every evaluated design"><img src="media/vawt_tradeoff.jpg" alt="Power vs torque ripple for every evaluated design" loading="lazy"></button><figcaption>Power vs torque ripple for every evaluated design</figcaption></figure></div><h2 class="sh">What mattered</h2><p>A Morris sensitivity analysis on the fitted models showed <b>blade width</b> had the largest effect on power (0.059 for two blades and 0.120 for four). Total twist drove two-blade ripple more than width; width led for three and four blades. Twist ran to 150° for two blades and stayed near 90° for four.</p><h2 class="sh">Finalists in Fluent</h2><p>Nine finalists went to ANSYS Fluent with a rotating mesh and SST turbulence model, compared with the baseline at TSR 1.25 and 1.50.</p><div class="scroll"><table><thead><tr><th>Design</th><th>QBlade power</th><th>Fluent power</th><th>Fluent ripple</th></tr></thead><tbody><tr><td>Baseline</td><td>4.162 W</td><td>4.303 W</td><td>30.43 mN·m</td></tr><tr><td>2B balanced</td><td>+22.4%</td><td>+13.7%</td><td>−24.4%</td></tr><tr><td>2S smooth</td><td>+22.4%</td><td>+16.0%</td><td>−14.5%</td></tr><tr><td>3B balanced</td><td>+14.7%</td><td>−0.2%</td><td>−40.0%</td></tr><tr><td>3S smooth</td><td>+13.8%</td><td>+0.4%</td><td>−40.7%</td></tr><tr><td>4S smooth</td><td>+2.6%</td><td>−7.1%</td><td>−42.8%</td></tr></tbody></table></div><p>Both solvers agree that 2B, 2S, 3P and 3S give more power with less ripple. They disagree on four blades: QBlade predicts a power gain, Fluent a loss for every four-blade finalist. Against a published wind-tunnel rotor (Cheng et al., Cp ≈ 0.105 at TSR 1.46), QBlade gave 0.102 and Fluent 0.117.</p><div class="cgrid"><figure class="cf"><button data-full="media/vawt_rotors.jpg" data-cap="Baseline vs 2, 3 and 4-blade finalists"><img src="media/vawt_rotors.jpg" alt="Baseline vs 2, 3 and 4-blade finalists" loading="lazy"></button><figcaption>Baseline vs 2, 3 and 4-blade finalists</figcaption></figure><figure class="cf"><button data-full="media/vawt_solvers.jpg" data-cap="QBlade vs Fluent for the nine finalists"><img src="media/vawt_solvers.jpg" alt="QBlade vs Fluent for the nine finalists" loading="lazy"></button><figcaption>QBlade vs Fluent for the nine finalists</figcaption></figure><figure class="cf"><button data-full="media/vawt_tunnel.jpg" data-cap="Validation against a published wind-tunnel result"><img src="media/vawt_tunnel.jpg" alt="Validation against a published wind-tunnel result" loading="lazy"></button><figcaption>Validation against a published wind-tunnel result</figcaption></figure><figure class="cf"><button data-full="media/vawt_fluent.jpg" data-cap="Fluent wind speed, pressure and vortices: baseline vs power finalist"><img src="media/vawt_fluent.jpg" alt="Fluent wind speed, pressure and vortices: baseline vs power finalist" loading="lazy"></button><figcaption>Fluent wind speed, pressure and vortices: baseline vs power finalist</figcaption></figure></div><h2 class="sh">Recommendation and lessons</h2><p>When both goals matter, build and test the <b>balanced two-blade rotor (2B)</b> first: +13.7% power and −24.4% ripple in Fluent. For the smoothest shaft, test 3B. Ripple was sensitive to run length (up to 24% change from 24 to 96 turns), so we trust large gains that both solvers agree on more than small rank differences. The real test is measuring shaft torque under load in a wind tunnel.</p>
+<div class="cnav" data-me="vawt"></div>
+</article>
+<article class="case" id="case-fog" hidden>
+<a class="back" href="#work">← All projects</a>
+<h1 class="ct"><b>Fiber optic gyroscope:</b> a low-cost rotation sensor built on the Sagnac effect</h1>
+<div class="meta"><span class="pill">Completed</span><span>TCET Mumbai · Final-year project · 2023–2025</span></div>
+<dl class="facts"><div><dt>Team</dt><dd>Anjanikumar Dubey, Dev Mansotra, Nandkumar Pandey, Meet Shah · Guide: Mr. Pankaj Shelar</dd></div><div><dt>My role</dt><dd>Team leader</dd></div><div><dt>Tools</dt><dd class="stack">SolidWorks · CATIA V5 · 3D printing (PLA+) · Arduino / ESP32 · NEMA 17 · fiber optics · GUI</dd></div></dl>
+<div class="ckpi"><div><b>200 m</b><span>fiber in a 0.15 m loop</span></div><div><b>424</b><span>turns in a 53 mm coil</span></div><div><b>0.41 rad</b><span>Sagnac phase shift at 1 rad/s</span></div><div><b>~75–80%</b><span>detection accuracy at under 30% of typical cost</span></div></div>
+<h2 class="sh">Why a fiber optic gyroscope</h2><p>Navigation systems in aircraft, submarines, spacecraft and autonomous vehicles need to measure rotation without GPS. Fiber optic gyroscopes do this with no moving parts: light is split and sent both ways around a coil of fiber, and when the coil rotates, the two beams arrive slightly out of phase. That phase shift, the Sagnac effect, is proportional to the rotation rate. Commercial FOGs are expensive, so we set out to build a modular, low-cost one for research and teaching.</p><div class="cgrid"><figure class="cf"><button data-full="media/fog_built.jpg" data-cap="The assembled gyroscope on its 3D-printed pan-tilt bench"><img src="media/fog_built.jpg" alt="The assembled gyroscope on its 3D-printed pan-tilt bench" loading="lazy"></button><figcaption>The assembled gyroscope on its 3D-printed pan-tilt bench</figcaption></figure><figure class="cf"><button data-full="media/fog_sagnac.jpg" data-cap="Sagnac interferometer: source, coupler, coil, photodiode and electronics"><img src="media/fog_sagnac.jpg" alt="Sagnac interferometer: source, coupler, coil, photodiode and electronics" loading="lazy"></button><figcaption>Sagnac interferometer: source, coupler, coil, photodiode and electronics</figcaption></figure></div><h2 class="sh">Optical design</h2><p>A 10 mW laser diode feeds a network of 1×2 PLC fiber splitters that send light through counter-propagating fiber loops, and a photodiode reads the resulting interference. The coil was sized from first principles:</p><div class="scroll"><table><thead><tr><th>Parameter</th><th>Value</th><th>How</th></tr></thead><tbody><tr><td>Fiber length</td><td>200 m</td><td>given</td></tr><tr><td>Loop diameter D</td><td>0.15 m</td><td>given</td></tr><tr><td>Perimeter</td><td>0.471 m</td><td>πD</td></tr><tr><td>Turns N</td><td>≈ 424</td><td>length ÷ perimeter</td></tr><tr><td>Coil height</td><td>≈ 53 mm</td><td>N × 125 µm fiber</td></tr><tr><td>Effective area</td><td>≈ 7.5 m²</td><td>N × πD²/4</td></tr><tr><td>Phase shift at 1 rad/s</td><td>≈ 0.41 rad</td><td>8πA / (λc) × Ω at λ = 1550 nm</td></tr></tbody></table></div><div class="cgrid"><figure class="cf"><button data-full="media/fog_optics.jpg" data-cap="NEMA 17 motor setup and optical setup"><img src="media/fog_optics.jpg" alt="NEMA 17 motor setup and optical setup" loading="lazy"></button><figcaption>NEMA 17 motor setup and optical setup</figcaption></figure><figure class="cf"><button data-full="media/fog_parts.jpg" data-cap="Fiber components used in the build"><img src="media/fog_parts.jpg" alt="Fiber components used in the build" loading="lazy"></button><figcaption>Fiber components used in the build</figcaption></figure></div><h2 class="sh">Mechanical test bench</h2><p>To calibrate and test the sensor, we designed a two-axis pan-tilt bench that rotates the gyroscope in roll and yaw. NEMA 17 steppers drive the motion through a 1:2.5 bevel gear reduction, with a worm wheel for yaw and a spur gear on the shaft, all 3D-printed in PLA+. The hub that houses the optics is 22 cm tall and 17 cm across, about 2 kg. A torque of about 1.96 N·m (r = 0.1 m, F = 19.62 N) sized the motors.</p><div class="cgrid"><figure class="cf"><button data-full="media/fog_cad.jpg" data-cap="Mechanical design of the gyroscope"><img src="media/fog_cad.jpg" alt="Mechanical design of the gyroscope" loading="lazy"></button><figcaption>Mechanical design of the gyroscope</figcaption></figure><figure class="cf"><button data-full="media/fog_rig.jpg" data-cap="Test rig CAD"><img src="media/fog_rig.jpg" alt="Test rig CAD" loading="lazy"></button><figcaption>Test rig CAD</figcaption></figure><figure class="cf"><button data-full="media/fog_printed.jpg" data-cap="3D-printed mechanism, pan-tilt bench and holding disk"><img src="media/fog_printed.jpg" alt="3D-printed mechanism, pan-tilt bench and holding disk" loading="lazy"></button><figcaption>3D-printed mechanism, pan-tilt bench and holding disk</figcaption></figure></div><h2 class="sh">Electronics and software</h2><p>An Arduino drives the steppers through a driver, and an ESP32 samples the photodiode signal in real time. A desktop GUI plots the signal and shows tilt and rotation as they happen.</p><h2 class="sh">Results</h2><ul><li>Interference patterns changed with rotation direction, giving a measurable phase difference.</li><li>The photodiode produced consistent analog signals that the ESP32 captured and plotted reliably, with no significant drift or data loss over repeated tests.</li><li>The GUI tracked tilt and rotation in real time.</li><li>Relative angular motion was detected with about <b>75–80% accuracy</b>. Literature systems with high-end optics reach 90–95%, so this design gives up 15–20% precision for a material cost under 30% of typical budgets.</li></ul><p>Minor optical noise came from fiber alignment and a low-grade photodiode.</p><h2 class="sh">Outcomes and next steps</h2><p>The work was written up as a conference paper, "Mechanical Design of Fiber Optic Gyroscope for Measurement of Angular Tilt", and in our final-year report. Next steps: real-time angle computation from calibrated signals, automated calibration, wireless logging, and long-term drift testing for robotics and UAV use.</p><div class="cgrid"><figure class="cf"><button data-full="media/fog_team.jpg" data-cap="The FOG team"><img src="media/fog_team.jpg" alt="The FOG team" loading="lazy"></button><figcaption>The FOG team</figcaption></figure></div>
+<div class="cnav" data-me="fog"></div>
+</article>
+<article class="case" id="case-car" hidden>
+<a class="back" href="#work">← All projects</a><h1 class="ct"><b>Electric formula car:</b> the electrical system of E18 for Formula Bharat</h1><div class="meta"><span class="pill">Competed</span><span>Team Mavericks Racing, TCET Mumbai · 2022–2024</span></div><dl class="facts"><div><dt>Team</dt><dd>40-member student team</dd></div><div><dt>My role</dt><dd>Electrical domain head</dd></div><div><dt>Tools</dt><dd class="stack">KiCAD · MATLAB · SolidWorks · BLDC drive · battery pack design · shutdown circuit design</dd></div></dl><div class="ckpi"><div><b>72 V</b><span>nominal, 84 V max</span></div><div><b>5.4 kWh</b><span>600 cells, 20s30p, 75 Ah</span></div><div><b>8 kW</b><span>BLDC, 16 kW peak for 10 s</span></div><div><b>8</b><span>devices in series in the shutdown circuit</span></div></div><h2 class="sh">The challenge</h2><p>Formula Bharat is India's Formula Student competition. Student teams design, build and race a formula-style car and are judged on design, cost, business case and dynamic events. Team Mavericks Racing builds a new car every year. As electrical domain head, I led the electrical system planning, component selection and integration of E18, our electric car for Formula Bharat 2023, and worked with the mechanical and powertrain teams to fit it all into the chassis.</p><p>The brief from the rulebook is simple to state and hard to meet: the car has to run 30 minutes continuously, and <b>any single fault must leave it safe</b>. Before a car can turn a wheel it passes electrical scrutineering, and every design decision has to be written up and justified in the Electrical Safety Form (ESF). Ours ran to 48 pages for the vehicle and 19 for the accumulator.</p><div class="cgrid"><figure class="cf"><button data-full="media/car_e18.jpg" data-cap="E18 at the event"><img src="media/car_e18.jpg" alt="E18 at the event" loading="lazy"></button><figcaption>E18 at the event</figcaption></figure><figure class="cf"><button data-full="media/car_team.jpg" data-cap="The team with E18"><img src="media/car_team.jpg" alt="The team with E18" loading="lazy"></button><figcaption>The team with E18</figcaption></figure></div><h2 class="sh">System architecture</h2><p>We chose a low-voltage tractive system on purpose. At 84 V maximum, every accumulator segment stays well under the 120 V limit, which keeps insulation, connectors and handling simpler and safer for a student team, at the price of higher currents. One brushless DC motor drives the rear wheels through a single controller, and a separate 12 V grounded low-voltage system (GLVS) powers the safety electronics.</p><div class="scroll"><table><thead><tr><th>Parameter</th><th>E18</th></tr></thead><tbody><tr><td>Tractive voltage</td><td>72 V nominal, 84 V maximum, 55 V minimum</td></tr><tr><td>Control system</td><td>12 V GLVS</td></tr><tr><td>Accumulator</td><td>20s30p, 75 Ah, 5.4 kWh (19.44 MJ)</td></tr><tr><td>Pack current</td><td>75 A nominal, 225 A maximum, 20 A charging</td></tr><tr><td>Motor</td><td>1 × Compage BLDC, 8 kW continuous, 16 kW for 10 s, air cooled</td></tr><tr><td>Motor torque</td><td>25.4 N·m nominal, 73 N·m maximum, 111 A nominal, 222 A peak</td></tr><tr><td>Motor controller</td><td>Kelly KLS72501, 90 V max input, 200 A continuous, 500 A peak, SVPWM, air cooled</td></tr><tr><td>HV cabling</td><td>Jainson 50 mm², 295 A, 600 V, 90 °C</td></tr></tbody></table></div><div class="cgrid"><figure class="cf"><button data-full="media/car_hv_layout.jpg" data-cap="High-voltage layout: Kelly 8 kW controller, 8 kW BLDC motor, HVD and accumulator container, wired in 50 mm² cable"><img src="media/car_hv_layout.jpg" alt="High-voltage layout: Kelly 8 kW controller, 8 kW BLDC motor, HVD and accumulator container, wired in 50 mm² cable" loading="lazy"></button><figcaption>High-voltage layout: Kelly 8 kW controller, 8 kW BLDC motor, HVD and accumulator container, wired in 50 mm² cable</figcaption></figure></div><h2 class="sh">The accumulator</h2><p>The pack uses <b>600 BAK H18650CQ Li-ion cells</b> (2.5 Ah, 3.6 V nominal, 4.2 V max, 2.75 V min). They are grouped into <b>four 10s15p modules</b>, each about 36 V and 37.5 Ah, connected to make 20s30p. Splitting the pack this way keeps every segment below 120 V, and Radlok maintenance plugs separate the segments electrically for service.</p><ul><li><b>Container:</b> 4 mm aluminium 6063 with welded internal walls between modules, lined with Nomex insulation. Each module is held down by 5 mm Lexan sheet with lock nuts against vibration.</li><li><b>Battery management:</b> a centralised XiaoXiang 20S smart BMS, cutting off outside 3.0 to 4.2 V per cell and outside −20 to 60 °C discharging or 0 to 45 °C charging. Each module's temperature is monitored separately, and a 1 A fuse protects every sense line.</li><li><b>Isolation relays (AIRs):</b> DCNEV250 contactors, 250 A continuous, 750 A for 10 s, 900 V, 12 V coil, IP67, so both poles of the pack can be disconnected.</li><li><b>Fusing:</b> a 150 A high-speed main fuse rated 500 V DC with 10 kA interrupt, sized against the weakest element in the path (AIR 250 A, HVD 240 A, connector pins and HV wiring 239 A).</li><li><b>Accumulator indicator:</b> a light on the container that turns on above 60 V, so nobody opens a live pack.</li><li><b>Charging:</b> an 840 W Li-ion charger, 84 V at 10 A from 230 V AC.</li></ul><div class="cgrid"><figure class="cf"><button data-full="media/car_pack_cad.jpg" data-cap="Accumulator CAD: cell modules inside the container"><img src="media/car_pack_cad.jpg" alt="Accumulator CAD: cell modules inside the container" loading="lazy"></button><figcaption>Accumulator CAD: cell modules inside the container</figcaption></figure><figure class="cf"><button data-full="media/car_accumulator.jpg" data-cap="Moving the accumulator to EV tech inspection"><img src="media/car_accumulator.jpg" alt="Moving the accumulator to EV tech inspection" loading="lazy"></button><figcaption>Moving the accumulator to EV tech inspection</figcaption></figure><figure class="cf"><button data-full="media/car_trolley.jpg" data-cap="Accumulator on its trolley"><img src="media/car_trolley.jpg" alt="Accumulator on its trolley" loading="lazy"></button><figcaption>Accumulator on its trolley</figcaption></figure></div><h2 class="sh">Shutdown circuit</h2><p>The shutdown circuit is a single 12 V loop that holds the AIRs closed. Every safety device sits in series, so <b>opening any one of them drops the relays and isolates the pack</b>. The loop draws about 9 A in total (4 AIRs at 0.13 A each plus about 2 A for other parts).</p><div class="scroll"><table><thead><tr><th>Device</th><th>State in normal running</th><th>What opens it</th></tr></thead><tbody><tr><td>LV and TS master switches</td><td>Closed when keyed on</td><td>Rotary switch with removable red key, right side at shoulder height</td></tr><tr><td>Shutdown buttons</td><td>Closed</td><td>Driver (24 mm, in cockpit) or marshals (40 mm, each side of main hoop)</td></tr><tr><td>Brake over-travel switch</td><td>Closed</td><td>Brake pedal travelling past its limit</td></tr><tr><td>Inertia switch</td><td>Closed</td><td>Impact: 8 g for 50 ms or 30 g for 15 ms</td></tr><tr><td>IMD</td><td>Closed while healthy</td><td>Insulation loss between HV and chassis</td></tr><tr><td>BMS</td><td>Closed while healthy</td><td>Cell over or under voltage, over temperature</td></tr><tr><td>BSPD</td><td>Closed while healthy</td><td>Hard braking while 5 kW or more goes to the motor</td></tr><tr><td>HVD interlock</td><td>Closed when plugged in</td><td>Pulling the high-voltage disconnect</td></tr></tbody></table></div><p>An IMD or BMS fault is <b>latched</b>: a relay holds the circuit open until the fault clears and someone other than the driver presses the reset on the right roll hoop. Shutdown wiring is 21 AWG in PVC corrugated conduit with insulated M4 ring terminals.</p><div class="cgrid"><figure class="cf"><button data-full="media/car_sdc_layout.jpg" data-cap="Where the shutdown parts sit: TSAL, buttons, inertia switch, LVMS, TSMS, HVD, reset"><img src="media/car_sdc_layout.jpg" alt="Where the shutdown parts sit: TSAL, buttons, inertia switch, LVMS, TSMS, HVD, reset" loading="lazy"></button><figcaption>Where the shutdown parts sit: TSAL, buttons, inertia switch, LVMS, TSMS, HVD, reset</figcaption></figure><figure class="cf"><button data-full="media/car_panel.jpg" data-cap="Shutdown and IMD/AMS indicator panel"><img src="media/car_panel.jpg" alt="Shutdown and IMD/AMS indicator panel" loading="lazy"></button><figcaption>Shutdown and IMD/AMS indicator panel</figcaption></figure></div><h2 class="sh">Safety electronics</h2><div class="scroll"><table><thead><tr><th>System</th><th>How we built it</th></tr></thead><tbody><tr><td>Insulation monitoring (IMD)</td><td>Bender IR155 inside the accumulator, 12 V supply. Response value 300 kΩ (500 Ω/V). Self-tests at start-up and every 20 minutes, trips in about 1 s at half the response value. Fault light left of the steering wheel.</td></tr><tr><td>Brake plausibility (BSPD)</td><td>Our own PCB comparing brake-line pressure with the accelerator signal. Tested by pressing both pedals with 5 kW or more going to the motor and checking that the AIRs drop.</td></tr><tr><td>Pre-charge</td><td>Before the AIRs close, a 100 Ω, 200 W-overload Vishay resistor charges the controller's capacitors to 95% of pack voltage. Without it the inrush would stress the HV parts and weld the AIR contacts.</td></tr><tr><td>Discharge</td><td>When the car shuts down, a second 100 Ω resistor drains the controller's capacitors, about 0.7 A peak and 0.3 A on average.</td></tr><tr><td>TSAL</td><td>On its own PCB, driven by a voltage divider from the HV bus. Flashes red at 3 Hz when the tractive system is live, steady green when off. 180 lm LED. HV and LV tracks at least 6.4 mm apart.</td></tr><tr><td>HV disconnect (HVD)</td><td>TE manual service disconnect at the rear, 370 mm from the ground. Its plug carries an interlock in the shutdown loop, so the terminals are never live while unplugged.</td></tr><tr><td>Measurement points</td><td>Two 4 mm shrouded banana jacks rated 1000 V CAT III, behind a gasketed cover, so officials can check pack voltage safely.</td></tr><tr><td>Ready-to-drive sound</td><td>A buzzer sounds when the car becomes ready to drive, because an electric car is otherwise almost silent.</td></tr></tbody></table></div><h2 class="sh">Wiring, grounding and firewall</h2><p>We kept HV and GLV parts at least 10 mm apart inside and outside the accumulator, and ran the GLV harness under the roll hoop in PVC conduit to protect it where it runs near the floor and sides. Between the driver and the tractive system is a two-layer firewall: 0.5 mm aluminium facing the HV side and 5 mm Lexan 9600 (UL94 V-0) facing the driver. The energy meter sits on the left main-hoop bracing on insulated brackets.</p><div class="cgrid"><figure class="cf"><button data-full="media/car_harness.jpg" data-cap="Wiring harness connections and routing"><img src="media/car_harness.jpg" alt="Wiring harness connections and routing" loading="lazy"></button><figcaption>Wiring harness connections and routing</figcaption></figure><figure class="cf"><button data-full="media/car_firewall.jpg" data-cap="Firewall: aluminium (red) and fire-retardant Lexan (yellow) layers"><img src="media/car_firewall.jpg" alt="Firewall: aluminium (red) and fire-retardant Lexan (yellow) layers" loading="lazy"></button><figcaption>Firewall: aluminium (red) and fire-retardant Lexan (yellow) layers</figcaption></figure></div><h2 class="sh">Running a domain on a student budget</h2><p>The whole car was planned on a budget of about ₹10.6 lakh, with ₹1.06 lakh for electrical. That shaped every choice: off-the-shelf BMS and controller instead of custom ones, a low-voltage pack, and our own PCBs only where the rules demanded custom logic (BSPD, TSAL, latching). E18 continued a team history that includes 2nd place (2019) and 6th (2020) in the AIR category at Formula Imperial.</p><h2 class="sh">What I took away</h2><p>Leading a domain inside a 40-person team taught me system integration under rules, deadlines and a tight budget. Every wire had to be justified in a document, pass inspection and then work at the event. Designing for "any single fault leaves the car safe" changed how I think about engineering: I now start from the failure modes and work back to the parts.</p>
+<div class="cnav" data-me="car"></div>
+</article>
+<article class="case" id="case-bio" hidden>
+<a class="back" href="#work">← All projects</a>
+<h1 class="ct"><b>Bio-battery:</b> electricity from soil and microbes</h1>
+<div class="meta"><span class="pill">Published</span><span>TCET Mumbai · 2023</span></div>
+<dl class="facts"><div><dt>Team</dt><dd>Anjanikumar Dubey, Meet Shah, Labhesh Khambekar, Vedant Prabhu, Dev Mansotra, Aastha Singh · Guide: Dr. Archana Belge</dd></div><div><dt>My role</dt><dd>Vice leader</dd></div><div><dt>Tools</dt><dd class="stack">Electrochemistry · microbial fuel cells · electrode design · testing</dd></div></dl>
+<div class="ckpi"><div><b>0.7 V</b><span>from moist soil with the largest electrodes</span></div><div><b>JETIR</b><span>vol. 10, no. 6, June 2023</span></div></div>
+<h2 class="sh">The idea</h2><p>Many rural areas still lack reliable electricity. Soil is full of microorganisms that break down organic matter and release electrons in the process. A soil battery, a kind of microbial fuel cell, collects those electrons with two electrodes and drives a small current, using only renewable, non-toxic materials.</p><div class="cgrid"><figure class="cf"><button data-full="media/bio_team.jpg" data-cap="Presenting the bio-battery"><img src="media/bio_team.jpg" alt="Presenting the bio-battery" loading="lazy"></button><figcaption>Presenting the bio-battery</figcaption></figure><figure class="cf"><button data-full="media/bio_cells.jpg" data-cap="Bio-battery cells under test"><img src="media/bio_cells.jpg" alt="Bio-battery cells under test" loading="lazy"></button><figcaption>Bio-battery cells under test</figcaption></figure></div><h2 class="sh">What we tested</h2><p>We built cells with different electrode sizes, soil weights and mixtures: dry soil, moist soil, soil with urine, compost, milk and alcohol.</p><ul><li><b>Dry soil</b> gave little to no output: few active microbes and no medium for charge to flow.</li><li><b>Moist soil</b> activated the microbes and gave about <b>0.7 V</b> with the largest electrodes.</li><li><b>Halving the electrode size</b> cut resistance and sped up conduction.</li><li><b>Reducing soil weight</b> gave almost the same output in a lighter cell.</li><li><b>Alcohol mixtures</b> worked at first but evaporated quickly; soil with water lasted longest.</li></ul><h2 class="sh">Where it could go</h2><p>Low-power uses such as soil moisture and nutrient sensors in farms, environmental monitoring, remote power for small devices and emergency lighting. Future work: pairing soil cells with solar or wind and scaling them up.</p><h2 class="sh">Publication</h2><p>M. T. Shah, "Proposed Bio-Battery for Energy Generation," <i>Journal of Emerging Technologies and Innovative Research</i> (JETIR), vol. 10, no. 6, June 2023, ISSN 2349-5162.</p><div class="cgrid"><figure class="cf"><button data-full="media/bio_certificate.jpg" data-cap="JETIR certificate of publication"><img src="media/bio_certificate.jpg" alt="JETIR certificate of publication" loading="lazy"></button><figcaption>JETIR certificate of publication</figcaption></figure></div>
+<div class="cnav" data-me="bio"></div>
+</article>
+<article class="case" id="case-wind" hidden>
+<a class="back" href="#work">← All projects</a>
+<h1 class="ct"><b>Small-scale wind turbine:</b> a Gorlov helical VAWT for low and variable wind</h1>
+<div class="meta"><span class="pill">Completed</span><span>TCET Mumbai · 2023–2024 · Avishkar research convention</span></div>
+<dl class="facts"><div><dt>Team</dt><dd>Dev Mansotra, Nandkumar Pandey, Atharva Pardesi, Vedant Prabhu, Meet Shah · Guides: Dr. Archana Belge, Mr. Dipesh Tare, Mr. Abhishek Patil</dd></div><div><dt>My role</dt><dd>Team member: design, CAD, fabrication and testing</dd></div><div><dt>Tools</dt><dd class="stack">SolidWorks · NACA 0020 airfoil · fabrication · testing</dd></div></dl>
+<div class="ckpi"><div><b>7–8 m/s</b><span>average wind in coastal Gujarat</span></div><div><b>NACA 0020</b><span>blade profile</span></div></div>
+<h2 class="sh">The idea</h2><p>A Gorlov helical vertical-axis turbine catches wind from any direction, starts more easily and is less sensitive to turbulence than a conventional turbine, which suits low-to-moderate wind in cities and along coasts. We designed a small, portable unit that could sit on a terrace, a highway divider or the end of a railway platform.</p><h2 class="sh">Design inputs</h2><p>We studied wind data for Gujarat, where averages are 7 to 8 m/s and exceed 10 m/s along the Gulf of Kutch and Gulf of Khambhat, peaking from May to August. The design depended on wind speed, air density, generator torque and rpm, blade design (NACA 0020) and turbine efficiency.</p><h2 class="sh">Outcome</h2><p>The prototype showed stable rotation and functional power generation, and we presented it at the Avishkar research convention. This project is what led me to the data-driven <a href="#case-vawt">helical VAWT optimisation</a> at NYU.</p>
+<div class="cnav" data-me="wind"></div>
+</article></div>
+
+<footer><div class="wrap"><span>© 2026 Meet Shah · Brooklyn, New York</span><span><a href="https://www.linkedin.com/in/meet-shah-628b68207/">LinkedIn</a> · <a href="mailto:mts851@nyu.edu">mts851@nyu.edu</a></span></div></footer>
+
+<script>
+{
+const I={
+hero:`<svg viewBox="0 0 520 380" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Drawing of a LeKiwi mobile robot with an SO-101 arm scooping soil into a planting box">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dff1f7"/><stop offset="1" stop-color="#bfe3ec"/></linearGradient>
+<linearGradient id="arm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d6e4e8"/></linearGradient>
+<linearGradient id="srv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3a42"/><stop offset="1" stop-color="#111a1f"/></linearGradient>
+</defs>
+<rect width="520" height="380" fill="url(#sky)"/>
+<rect x="0" y="282" width="520" height="98" fill="#9fd0dc"/>
+<rect x="0" y="282" width="520" height="6" fill="#8cc3d0"/>
+<g opacity=".55"><rect x="38" y="70" width="44" height="44" fill="#fff"/><rect x="46" y="78" width="12" height="12" fill="#06222e"/><rect x="62" y="94" width="12" height="12" fill="#06222e"/><rect x="46" y="94" width="8" height="8" fill="#06222e"/></g>
+<text x="38" y="130" font-size="11" fill="#06222e" font-family="Inter" opacity=".7">ArUco marker</text>
+<g opacity=".55"><rect x="440" y="60" width="44" height="44" fill="#fff"/><rect x="448" y="68" width="10" height="10" fill="#06222e"/><rect x="466" y="84" width="12" height="12" fill="#06222e"/><rect x="448" y="88" width="8" height="8" fill="#06222e"/></g>
+<!-- planter -->
+<ellipse cx="420" cy="300" rx="70" ry="9" fill="#06222e" opacity=".15"/>
+<path d="M360 240h120l-10 58h-100z" fill="#7a4a2b"/><path d="M360 240h120l-4 14h-112z" fill="#5c3720"/>
+<path d="M372 242q20-14 40 0t40 0" fill="#3d2a1c"/>
+<path d="M398 240c-2-20 6-30 14-36-8 12-8 24-6 36z" fill="#2f9e5b"/><path d="M412 240c4-16 16-22 26-22-12 6-18 14-20 22z" fill="#3fbf6f"/>
+<text x="420" y="320" text-anchor="middle" font-size="12" fill="#06222e" font-family="Inter">planting box</text>
+<!-- base -->
+<ellipse cx="190" cy="304" rx="120" ry="12" fill="#06222e" opacity=".18"/>
+<path d="M90 230h200l14 30v24H76v-24z" fill="#f7fbfc"/><path d="M76 260h228v24H76z" fill="#d1e2e6"/>
+<rect x="110" y="236" width="70" height="18" rx="4" fill="#06222e" opacity=".85"/><text x="145" y="249" text-anchor="middle" font-size="10" fill="#9fe6f0" font-family="Inter">mini PC</text>
+<circle cx="102" cy="288" r="20" fill="#1c2a31"/><circle cx="102" cy="288" r="8" fill="#5e7480"/>
+<circle cx="278" cy="288" r="20" fill="#1c2a31"/><circle cx="278" cy="288" r="8" fill="#5e7480"/>
+<rect x="236" y="214" width="28" height="18" rx="3" fill="#1c2a31"/><circle cx="250" cy="223" r="5" fill="#4fd0e0"/>
+<!-- arm -->
+<rect x="200" y="196" width="48" height="36" rx="6" fill="url(#arm)" stroke="#9db7be"/>
+<rect x="210" y="186" width="30" height="22" rx="3" fill="url(#srv)"/>
+<g transform="rotate(-38 225 194)">
+<rect x="214" y="96" width="24" height="104" rx="8" fill="url(#arm)" stroke="#9db7be"/>
+<rect x="216" y="100" width="20" height="20" rx="3" fill="url(#srv)"/>
+</g>
+<g transform="translate(286 118) rotate(28)">
+<rect x="-12" y="-6" width="24" height="96" rx="8" fill="url(#arm)" stroke="#9db7be"/>
+<rect x="-10" y="70" width="20" height="20" rx="3" fill="url(#srv)"/>
+<circle cx="0" cy="0" r="9" fill="#1c2a31"/>
+</g>
+<g transform="translate(330 196) rotate(-20)">
+<rect x="-10" y="-4" width="20" height="40" rx="5" fill="url(#arm)" stroke="#9db7be"/>
+<path d="M-12 34h10l-2 30h-6zM2 34h10l-6 26h-4z" fill="#f7fbfc" stroke="#9db7be"/>
+<path d="M-4 52h26l-4 16h-20z" fill="#e0115f"/>
+</g>
+<circle cx="225" cy="194" r="10" fill="#1c2a31"/><circle cx="225" cy="194" r="4" fill="#4fd0e0"/>
+<path d="M346 252q8 10 22 2" stroke="#7a4a2b" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="2 7"/>
+<text x="138" y="174" font-size="12" fill="#06222e" font-family="Inter">SO-101 arm</text>
+<line x1="186" y1="178" x2="214" y2="196" stroke="#06222e" stroke-width="1"/>
+<text x="64" y="330" font-size="12" fill="#06222e" font-family="Inter">3-wheel omni base</text>
+</svg>`,
+arm:'<svg viewBox="0 0 120 90"><rect x="10" y="70" width="100" height="10" rx="3" fill="#06222e" opacity=".2"/><rect x="40" y="58" width="30" height="14" rx="3" fill="#0f7c8c"/><path d="M55 60L40 30L80 18" stroke="#06222e" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M80 18l14 10M80 18l16 2" stroke="#e0115f" stroke-width="5" stroke-linecap="round"/><circle cx="40" cy="30" r="5" fill="#4fd0e0"/><circle cx="55" cy="60" r="5" fill="#4fd0e0"/></svg>',
+pf:'<svg viewBox="0 0 120 90"><rect x="6" y="6" width="108" height="78" fill="none" stroke="#06222e" stroke-width="2" opacity=".4"/>'+Array.from({length:60},(_, i)=>`<circle cx="${60+Math.cos(i*2.4)*(6+i%7*3)}" cy="${45+Math.sin(i*2.4)*(5+i%5*3)}" r="1.6" fill="#0f7c8c"/>`).join('')+'<circle cx="60" cy="45" r="5" fill="#e0115f"/><rect x="8" y="20" width="10" height="10" fill="#06222e"/><rect x="102" y="56" width="10" height="10" fill="#06222e"/></svg>',
+vawt:'<svg viewBox="0 0 120 90"><line x1="60" y1="8" x2="60" y2="86" stroke="#06222e" stroke-width="3"/><path d="M40 12C70 30 50 60 80 82M80 12C50 30 70 60 40 82" stroke="#0f7c8c" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M18 30h14M14 45h16M18 60h14" stroke="#e0115f" stroke-width="3" stroke-linecap="round"/></svg>',
+fog:'<svg viewBox="0 0 120 90"><circle cx="60" cy="45" r="30" fill="none" stroke="#0f7c8c" stroke-width="10"/><circle cx="60" cy="45" r="30" fill="none" stroke="#4fd0e0" stroke-width="2" stroke-dasharray="4 3"/><path d="M60 45L96 20" stroke="#e0115f" stroke-width="3"/><circle cx="60" cy="45" r="6" fill="#06222e"/></svg>',
+wind:'<svg viewBox="0 0 120 90"><line x1="60" y1="20" x2="60" y2="86" stroke="#06222e" stroke-width="3"/><rect x="38" y="16" width="8" height="54" rx="4" fill="#0f7c8c"/><rect x="74" y="16" width="8" height="54" rx="4" fill="#0f7c8c"/><line x1="42" y1="40" x2="78" y2="40" stroke="#06222e" stroke-width="2"/><path d="M10 30h18M8 50h20" stroke="#e0115f" stroke-width="3" stroke-linecap="round"/></svg>',
+bat:'<svg viewBox="0 0 120 90"><rect x="24" y="22" width="70" height="46" rx="6" fill="none" stroke="#06222e" stroke-width="4"/><rect x="94" y="36" width="8" height="18" rx="2" fill="#06222e"/><rect x="30" y="28" width="40" height="34" rx="3" fill="#2f9e5b"/><path d="M50 32l-8 14h8l-6 12" stroke="#fff" stroke-width="3" fill="none"/></svg>',
+car:'<svg viewBox="0 0 120 90"><path d="M8 58l20-10h30l10-10h14l8 12 20 4v8H8z" fill="#0f7c8c"/><circle cx="30" cy="64" r="11" fill="#06222e"/><circle cx="92" cy="64" r="11" fill="#06222e"/><path d="M56 30l-6 10h6l-4 8" stroke="#e0115f" stroke-width="3" fill="none"/></svg>'
+};
+const P=[
+{t:'LeKiwi mobile manipulation and imitation learning',s:'Active',y:'NYU Tandon · Fall 2026',v:'hero',id:'so101',c:['Robotics','Robot learning'],
+d:'A planting assistant on a LeKiwi robot (3-wheel omni base, SO-101 arm, onboard mini PC). It learned to scoop a packet of soil, seed or water, pour it into a planting box and put the scoop away, purely from human demonstrations.',
+b:['Leader-follower teleoperation with a second SO-101 arm, recording 350 demonstrations (60,354 frames at 30 fps) from base and wrist cameras','Separate ACT (Action Chunking Transformer) policy per skill in LeRobot, each predicting 100 joint commands (about 3.3 s of motion)','Controller that runs CPU inference in the background and blends each new plan over 10 steps, plus grasp detection, speed limits and capped grip force','ROS 2 control and inverse kinematics, tested in MuJoCo before the real robot'],
+n:[['72%','full scoop, pour, drop chain (13/18)'],['81%','pour success'],['100%','drop success'],['~28 s','clean run']],
+k:'ROS 2 · LeRobot · PyTorch · ACT · MuJoCo · Inverse kinematics · 3D printing'},
+{t:'Particle filter localization with ArUco markers',s:'Completed',y:'NYU Tandon · Fall 2026',v:'pf',c:['Robotics','Robot learning'],
+d:'Wheel odometry drifts without limit, so we localized LeKiwi with a 2,000-particle filter that fuses odometry with range, bearing and facing measurements from ArUco markers on the walls.',
+b:['Camera calibrated from 24 checkerboard images (0.50 px RMS reprojection error)','Errors capped at 3σ so one bad detection cannot wipe out a good particle; low-variance resampling','Built in ROS 2, validated in Gazebo and RViz, then run on the real robot'],
+n:[['7.4 cm','mean error, 1.1 m circle (sim)'],['37–96 mm','error on real robot'],['4.5 m','100% marker detection range'],['≤43 mm','range error to 3 m']],
+k:'ROS 2 · Gazebo · RViz · OpenCV · Python · Probabilistic robotics'},
+{t:'Data-driven helical VAWT rotor optimization',s:'Completed',y:'NYU Tandon · Fall 2026',v:'vawt',c:['Optimization','Energy'],
+d:'Can an algorithm design a better wind turbine than we can by hand? Two, three and four-blade helical rotors optimized for shaft power and low torque ripple at 6 m/s inside a fixed envelope.',
+b:['5-input parametric helical blade rebuilt from the SolidWorks baseline, lofted along a helix','Sobol sampling and QBlade free-vortex wake screening at three tip-speed ratios','Bayesian optimisation with two Gaussian processes (power and ripple), 23 rounds across nine searches','Morris sensitivity on the fitted models; nine finalists checked in ANSYS Fluent CFD'],
+n:[['389','designs proposed'],['+17.9%','power, best 2-blade (QBlade)'],['−40%','ripple, 3-blade balanced (Fluent)']],
+k:'SolidWorks · QBlade · Gaussian processes · Bayesian optimisation · ANSYS Fluent · Python'},
+{t:'Fiber optic gyroscope',s:'Completed',y:'TCET Mumbai · 2023–2025 · Team leader',v:'fog',c:['Hardware','Robotics'],
+d:'A fiber optic gyroscope that measures angular rotation through optical interference (the Sagnac effect), for navigation and inertial sensing.',
+b:['Optical fiber coil, light source, photodetectors and signal processing chain','3D-printed pan-tilt test bench driven by two NEMA 17 steppers and an Arduino, with a live GUI','Reliable detection of angular displacement for inertial navigation and motion control'],
+k:'Optoelectronics · Arduino · Signal processing · 3D printing'},
+{t:'Electric formula car',s:'Competed',y:'Team Mavericks Racing · 2022–2024 · Electrical domain head',v:'car',c:['Hardware'],
+d:'Electrical system design and integration for a 40-member team\'s electric formula car, competing at Formula Bharat (Electric category E18) in Coimbatore.',
+b:['Led electrical planning, component selection and integration','Simulated and validated subsystems with MATLAB, CAD and circuit design','Coordinated with mechanical and powertrain teams for reliable integration at competition'],
+k:'MATLAB · KiCAD · EV powertrain · Systems integration'},
+{t:'Vertical axis wind turbine',s:'Completed',y:'TCET Mumbai · 2023–2024',v:'wind',c:['Energy','Hardware'],
+d:'A VAWT designed for efficient energy production in low and variable winds, from CAD through fabrication and performance testing.',
+b:['Mechanical design, CAD modelling and fabrication','Demonstrated stable rotation and functional power generation for small-scale renewables'],
+k:'SolidWorks · Fabrication · Testing'},
+{t:'Bio-battery',s:'Published',y:'TCET Mumbai · 2023 · Vice leader',v:'bat',c:['Energy','Hardware'],
+d:'A battery made from organic materials, exploring sustainable energy generation for low-power embedded electronics. Published in JETIR.',
+b:['Electrochemical testing and material selection','Validated voltage output for low-power applications'],
+k:'Electrochemistry · Testing · Sustainable energy'}
+];
+const HK={so101:['LeKiwi + SO-101','a low-cost arm that learned a planting task from 350 demos'],pf:['Particle filter','a robot that finds itself with wall markers'],vawt:['Helical VAWT','letting an algorithm design the wind turbine'],fog:['Fiber optic gyroscope','measuring rotation with light'],car:['Electric formula car','the electrical system of a Formula Bharat EV'],wind:['Wind turbine','power from low and variable wind'],bat:['Bio-battery','electricity from organic materials']};
+const key=p=>p.id||p.v;
+const card=p=>{const k=HK[key(p)];return `<article class="pc"${p.id?` id="${p.id}"`:''}><div>${vis(p)}${thumbs(p)}</div><div>
+<h3><b>${k[0]}:</b> ${k[1]}</h3><div class="meta"><span class="pill">${p.s}</span><span>${p.y}</span></div>
+<p>${p.d}</p>${p.n?`<div class="nums">${p.n.map(x=>`<span><b>${x[0]}</b> ${x[1]}</span>`).join('')}</div>`:''}
+<div class="stack">${p.k}</div>
+<details><summary>Details</summary><ul>${p.b.map(x=>`<li>${x}</li>`).join('')}</ul></details>
+<div class="btns"><a class="b1" href="#case-${CID[key(p)]}">Case study →</a>${p.id?'<a class="b2" href="so101-lab/">SO-101 build lab ↗</a>':''}</div></div></article>`};
+const ALSO=['wind','bat'];
+const CID={so101:'lekiwi',pf:'pf',vawt:'vawt',fog:'fog',car:'car',bat:'bio',wind:'wind'};
+const MD={so101:{v:'lekiwi_scoop_pour_drop',p:'lekiwi_poster',c:'Learned ACT policies chaining scoop, pour and drop on the real robot',t:[['lekiwi_scene','Test scene: scoop, packets and planting box'],['lekiwi_pour','Skill 2: pouring into the planting box'],['lekiwi_results','13 of 18 chains finished end to end']]},
+pf:{v:'lekiwi_localization',p:'pf_poster',c:'Particle filter localization run on the real LeKiwi',t:[['pf_robot','LeKiwi driving toward an ArUco marker'],['pf_rviz','Marker detection in RViz'],['pf_gazebo','Testing the filter in Gazebo']]},
+vawt:{i:'vawt_rotors',c:'Baseline rotor vs optimized 2, 3 and 4-blade finalists',t:[['vawt_solidworks','Parametric SolidWorks rotor model'],['vawt_fluent','ANSYS Fluent: wind speed, pressure and vortices']]},
+fog:{i:'fog_built',c:'The assembled gyroscope: fiber coil on the 3D-printed pan-tilt bench',t:[['fog_cad','Mechanical design of the gyroscope'],['fog_optics','NEMA 17 motor setup and optical fiber setup'],['fog_printed','3D-printed mechanism parts and test bench'],['fog_team','The FOG team']]},
+car:{i:'car_e18',c:'E18 at Formula Bharat, Coimbatore',t:[['car_team','Team Mavericks Racing with E18'],['car_panel','Shutdown and IMD/AMS indicator panel']]},
+bat:{t:[['bio_team','Presenting the bio-battery'],['bio_cells','Bio-battery cells under test'],['bio_certificate','JETIR certificate of publication']]}};
+const src=n=>`media/${n}.jpg`;
+const vis=p=>{const m=MD[key(p)];if(!m||!(m.v||m.i))return `<div class="vis">${I[p.v]}</div>`;
+ return `<figure class="vis ph">${m.v?`<video src="media/${m.v}.mp4" poster="${src(m.p)}" autoplay muted loop playsinline preload="metadata" aria-label="${m.c}"></video>`:`<img src="${src(m.i)}" alt="${m.c}" loading="lazy" data-full="${src(m.i)}" data-cap="${m.c}">`}</figure>`};
+const thumbs=p=>{const m=MD[key(p)];return m&&m.t?`<div class="th">${m.t.map(t=>`<button data-full="${src(t[0])}" data-cap="${t[1]}"><img src="${src(t[0])}" alt="${t[1]}" loading="lazy"></button>`).join('')}</div>`:''};
+const CATS=['All','Robotics','Robot learning','Optimization','Hardware','Energy'];
+const F={c:'All',q:''};
+const fl=document.getElementById('fl'),fq=document.getElementById('fq');
+fl.innerHTML=CATS.map(c=>`<button data-c="${c}" aria-pressed="${c==='All'}">${c}</button>`).join('');
+function draw(){const q=F.q.toLowerCase();
+ const list=P.filter(p=>(F.c==='All'||p.c.includes(F.c))&&(!q||(p.t+p.d+p.b.join(' ')+p.k).toLowerCase().includes(q)));
+ fl.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===F.c));
+ const main=list.filter(p=>!ALSO.includes(p.v)),al=list.filter(p=>ALSO.includes(p.v));
+ document.getElementById('projects').innerHTML=main.map(card).join('')||'<p class="count">No main project matches that yet.</p>';
+ document.getElementById('also').innerHTML=al.map(p=>`<div><span><b>${HK[key(p)][0]}</b><small>${p.y}</small><a href="#case-${CID[key(p)]}">Case study →</a></span><span>${p.d}<div class="stack" style="margin:6px 0 0">${p.k}</div>${thumbs(p)}</span></div>`).join('')||'<p class="count">Nothing here matches.</p>';
+ document.getElementById('fc').textContent=`Showing ${list.length} of ${P.length} projects`+(q?` using "${F.q}"`:'');}
+fl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;F.c=b.dataset.c;draw()});
+fq.addEventListener('input',()=>{F.q=fq.value.trim();draw()});
+draw();
+const E=[
+{t:'Electrical domain head',o:'Team Mavericks Racing, TCET Mumbai',w:'Jun 2022 – May 2024',b:['Led the electrical domain: system planning, component selection, integration','Coordinated mechanical and powertrain teams through Formula Bharat']},
+{t:'Assistant solar technician',o:'Pradhan Mantri Kaushal Vikas Yojana (PMKVY), Mumbai',w:'Apr 2023 – Aug 2023',b:['Solar panel installation, routine maintenance and troubleshooting on site','Hands-on photovoltaic systems and safety practice']},
+{t:'Machine learning trainee',o:'TCET, Mumbai',w:'Aug 2022 – Sep 2022',b:['Built introductory ML models and data analysis','Dataset preparation, model testing, computer vision applications']},
+{t:'Volunteer',o:'NSS Unit, TCET Mumbai',w:'Jun 2022 – Jun 2024',b:['Beach clean-ups, blood donation drives, seven-day rural camp in Saiwan village','Academic support for local school children']}
+];
+document.getElementById('exp').innerHTML=E.map(e=>`<div class="xp"><div class="hd"><h4>${e.t}</h4><span class="when mono">${e.w}</span></div><div class="org">${e.o}</div><ul>${e.b.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+const S=[
+['Robotics and AI',['ROS 2','ROS','MuJoCo','Gazebo','Imitation learning','LeRobot / ACT','Mobile manipulation','Teleoperation','Inverse kinematics','Particle filters','OpenCV']],
+['Design and simulation',['SolidWorks','CATIA','AutoCAD','KiCAD','MATLAB','ANSYS Fluent','QBlade','3D printing']],
+['Optimization and code',['Python','C++','PyTorch','BoTorch','SALib','CFD','PLC programming','MongoDB']]
+];
+document.getElementById('sk').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.sk.split(' / ')[0];F.c='All';F.q=k;fq.value=k;draw();document.getElementById('work').scrollIntoView()});
+document.getElementById('sk').innerHTML=S.map(s=>`<div class="skrow"><b>${s[0]}</b><div class="chips">${s[1].map(x=>`<button data-sk="${x}" title="Show projects using ${x}">${x}</button>`).join('')}</div></div>`).join('');
+
+const col=v=>getComputedStyle(document.body).getPropertyValue(v).trim()||'#06222e';
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fit=c=>{const r=devicePixelRatio||1,w=c.clientWidth,hh=300;c.width=w*r;c.height=hh*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);return [x,w,hh]};
+/* IK */
+const ik=document.getElementById('ik');let ikT=null,ikA=[0.9,1.2],ikTime=0;
+ik.addEventListener('pointermove',e=>{const r=ik.getBoundingClientRect();ikT=[e.clientX-r.left,e.clientY-r.top]});
+ik.addEventListener('pointerleave',()=>ikT=null);
+function ikStep(){const [x,w,hh]=fit(ik);const bx=w/2,by=hh-30,L1=Math.min(w,hh*1.6)*.27,L2=L1*.9;
+ ikTime+=.012;let t=ikT||[bx+Math.cos(ikTime)*L1*1.1,by-L1*.9+Math.sin(ikTime*1.3)*L1*.5];
+ let dx=t[0]-bx,dy=by-t[1],d=Math.hypot(dx,dy),reach=d<=L1+L2&&d>=Math.abs(L1-L2);d=Math.min(Math.max(d,Math.abs(L1-L2)+1),L1+L2-.5);
+ const c2=(d*d-L1*L1-L2*L2)/(2*L1*L2),q2=-Math.acos(Math.max(-1,Math.min(1,c2)));
+ const q1=Math.atan2(dy,dx)-Math.atan2(L2*Math.sin(q2),L1+L2*Math.cos(q2));
+ ikA[0]+=(q1-ikA[0])*.25;ikA[1]+=(q2-ikA[1])*.25;
+ const ex=bx+L1*Math.cos(ikA[0]),ey=by-L1*Math.sin(ikA[0]),hx=ex+L2*Math.cos(ikA[0]+ikA[1]),hy=ey-L2*Math.sin(ikA[0]+ikA[1]);
+ const ink=col('--ink'),acc=col('--pink'),teal=col('--acc');
+ x.strokeStyle=col('--line');x.setLineDash([4,6]);x.beginPath();x.arc(bx,by,L1+L2,Math.PI,2*Math.PI);x.stroke();x.setLineDash([]);
+ x.fillStyle=ink;x.fillRect(bx-40,by,80,14);
+ x.lineCap='round';x.strokeStyle=ink;x.lineWidth=16;x.beginPath();x.moveTo(bx,by);x.lineTo(ex,ey);x.stroke();
+ x.lineWidth=12;x.beginPath();x.moveTo(ex,ey);x.lineTo(hx,hy);x.stroke();
+ [[bx,by],[ex,ey]].forEach(p=>{x.fillStyle=teal;x.beginPath();x.arc(p[0],p[1],8,0,7);x.fill()});
+ x.strokeStyle=acc;x.lineWidth=5;const g=ikA[0]+ikA[1];x.beginPath();x.moveTo(hx,hy);x.lineTo(hx+14*Math.cos(g+.5),hy-14*Math.sin(g+.5));x.moveTo(hx,hy);x.lineTo(hx+14*Math.cos(g-.5),hy-14*Math.sin(g-.5));x.stroke();
+ x.strokeStyle=reach?acc:'#999';x.lineWidth=2;x.beginPath();x.arc(t[0],t[1],9,0,7);x.stroke();
+ document.getElementById('ikr').innerHTML=`Shoulder <b>${(ikA[0]*180/Math.PI).toFixed(0)}°</b> · Elbow <b>${(ikA[1]*180/Math.PI).toFixed(0)}°</b> · ${reach?'Target in reach':'Out of reach, stretching toward it'}`;}
+/* Particle filter */
+const pf=document.getElementById('pf');
+const W=6,Hm=4,N=600;
+const M=[[0,1],[0,3],[6,1.2],[6,2.8],[2,0],[4.2,0],[1.8,4],[4,4]];
+const WP=[[1.2,1],[4.8,1],[5,3],[3,2.2],[1,3]];
+const rn=()=>{let u=0;while(!u)u=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*Math.random())};
+const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
+const PF={R:{x:1.2,y:1,a:0},wi:1,Q:[],ws:0,wf:0,t:0,kid:null,found:null,ok:0,est:{x:0,y:0},z:[]};
+const rand=()=>({x:Math.random()*W,y:Math.random()*Hm,a:Math.random()*6.283});
+const scatter=()=>{PF.Q=Array.from({length:N},rand);PF.kid=performance.now();PF.found=null;PF.ok=0};scatter();
+const kidnap=(x,y)=>{const R=PF.R;if(x==null){do{x=.5+Math.random()*(W-1);y=.5+Math.random()*(Hm-1)}while(Math.hypot(x-R.x,y-R.y)<2)}
+ R.x=Math.min(W-.3,Math.max(.3,x));R.y=Math.min(Hm-.3,Math.max(.3,y));R.a=Math.random()*6.283;PF.wi=Math.floor(Math.random()*WP.length);PF.kid=performance.now();PF.found=null;PF.ok=0};
+function pfUpdate(){const R=PF.R;PF.t++;
+ const g=WP[PF.wi],d=Math.hypot(g[0]-R.x,g[1]-R.y);if(d<.25)PF.wi=(PF.wi+1)%WP.length;
+ const want=Math.atan2(g[1]-R.y,g[0]-R.x),turn=Math.max(-.06,Math.min(.06,wrap(want-R.a))),v=.025;
+ R.a=wrap(R.a+turn);R.x+=v*Math.cos(R.a);R.y+=v*Math.sin(R.a);
+ /* odometry reading: true motion plus a small bias, like a wrong wheel radius */
+ const ov=v*1.04,ot=turn+.002;
+ const z=PF.z=M.map(m=>{const dx=m[0]-R.x,dy=m[1]-R.y,r=Math.hypot(dx,dy),b=wrap(Math.atan2(dy,dx)-R.a);return r<2.8&&Math.abs(b)<.8?[r+rn()*.05,b+rn()*.03]:null});
+ let sw=0,best=null;
+ for(const p of PF.Q){p.a=wrap(p.a+ot+rn()*.02);const s=ov+rn()*.006;p.x+=s*Math.cos(p.a);p.y+=s*Math.sin(p.a);
+  let lw=0;if(p.x<0||p.y<0||p.x>W||p.y>Hm)lw=-20;
+  z.forEach((m,i)=>{if(!m)return;const dx=M[i][0]-p.x,dy=M[i][1]-p.y,er=Math.min(3,Math.abs(Math.hypot(dx,dy)-m[0])/.15),eb=Math.min(3,Math.abs(wrap(Math.atan2(dy,dx)-p.a-m[1]))/.12);lw-=(er*er+eb*eb)/2});
+  p.w=Math.exp(lw);sw+=p.w;if(!best||p.w>best.w)best=p}
+ const avg=sw/N;PF.ws+=.02*(avg-PF.ws);PF.wf+=.3*(avg-PF.wf);
+ const inject=z.some(Boolean)?Math.min(.06,Math.max(.003,1-PF.wf/(PF.ws||1e-9))):.01;
+ const nq=[],st=sw/N;let u=Math.random()*st,c=PF.Q[0].w,i=0;
+ for(let m=0;m<N;m++){if(Math.random()<inject){nq.push(rand());continue}while(u>c&&i<N-1){i++;c+=PF.Q[i].w}const q=PF.Q[i];nq.push({x:q.x+rn()*.01,y:q.y+rn()*.01,a:q.a+rn()*.01});u+=st}
+ PF.Q=nq;
+ let ex=0,ey=0,n=0;for(const p of PF.Q)if(Math.hypot(p.x-best.x,p.y-best.y)<.5){ex+=p.x;ey+=p.y;n++}
+ PF.est={x:ex/n,y:ey/n};PF.err=Math.hypot(PF.est.x-R.x,PF.est.y-R.y);
+ if(PF.found==null){PF.ok=PF.err<.2?PF.ok+1:0;if(PF.ok>=20)PF.found=Math.max(.1,(performance.now()-PF.kid)/1000-.3)}}
+let pfS=1,pfO=[0,0];
+pf.addEventListener('click',e=>{const r=pf.getBoundingClientRect();kidnap((e.clientX-r.left-pfO[0])/pfS,(e.clientY-r.top-pfO[1])/pfS)});
+document.getElementById('pfk').onclick=()=>kidnap();document.getElementById('pfs').onclick=scatter;
+function pfStep(){pfUpdate();pfUpdate();const [x,w,hh]=fit(pf);const R=PF.R;
+ pfS=Math.min((w-24)/W,(hh-24)/Hm);pfO=[(w-W*pfS)/2,(hh-Hm*pfS)/2];const X=v=>pfO[0]+v*pfS,Y=v=>pfO[1]+v*pfS;
+ const teal=col('--acc'),ink=col('--ink'),acc=col('--pink'),mute=col('--mute');
+ x.strokeStyle=ink;x.lineWidth=3;x.strokeRect(X(0),Y(0),W*pfS,Hm*pfS);
+ x.setLineDash([3,5]);x.strokeStyle=mute;x.lineWidth=1;x.beginPath();WP.forEach((p,i)=>i?x.lineTo(X(p[0]),Y(p[1])):x.moveTo(X(p[0]),Y(p[1])));x.closePath();x.stroke();x.setLineDash([]);
+ PF.z.forEach((z,k)=>{if(!z)return;x.strokeStyle=acc;x.globalAlpha=.45;x.lineWidth=1.5;x.beginPath();x.moveTo(X(R.x),Y(R.y));x.lineTo(X(M[k][0]),Y(M[k][1]));x.stroke();x.globalAlpha=1});
+ M.forEach((m,k)=>{x.fillStyle=PF.z[k]?acc:ink;x.fillRect(X(m[0])-7,Y(m[1])-7,14,14);x.fillStyle='#fff';x.fillRect(X(m[0])-3,Y(m[1])-3,4,4)});
+ x.fillStyle=teal;x.globalAlpha=.6;for(const p of PF.Q)x.fillRect(X(p.x)-1.5,Y(p.y)-1.5,3,3);x.globalAlpha=1;
+ x.save();x.translate(X(R.x),Y(R.y));x.rotate(R.a);x.fillStyle=acc;x.beginPath();x.moveTo(13,0);x.lineTo(-9,-9);x.lineTo(-9,9);x.closePath();x.fill();x.restore();
+ x.strokeStyle=ink;x.lineWidth=2.5;x.beginPath();x.arc(X(PF.est.x),Y(PF.est.y),15,0,7);x.stroke();
+ const cm=(PF.err*100).toFixed(0),s=((performance.now()-PF.kid)/1000).toFixed(1);
+ document.getElementById('pfr').innerHTML=PF.found==null?`<b>Lost:</b> relocalizing for ${s} s · error ${cm} cm`:`Found again in <b>${PF.found.toFixed(1)} s</b> · error <b>${cm} cm</b> in a 6 × 4 m room`;}
+function loop(){ikStep();pfStep();if(!calm)requestAnimationFrame(loop)}
+if(calm){ikStep();pfStep();setInterval(()=>{ikStep();pfStep()},120)}else loop();
+const GAL=[['v','lekiwi_scoop_pour_drop','lekiwi_poster','Imitation learning: scoop, pour, drop'],['v','lekiwi_localization','pf_poster','Localization on the real LeKiwi'],
+...Object.values(MD).flatMap(m=>[...(m.i?[['i',m.i,'',m.c]]:[]),...m.t.map(t=>['i',t[0],'',t[1]])])];
+document.getElementById('gal').innerHTML=GAL.map(g=>g[0]==='v'?`<figure><video src="media/${g[1]}.mp4" poster="${src(g[2])}" controls muted playsinline preload="none"></video><figcaption>${g[3]}</figcaption></figure>`
+ :`<figure><button data-full="${src(g[1])}" data-cap="${g[3]}"><img src="${src(g[1])}" alt="${g[3]}" loading="lazy"></button><figcaption>${g[3]}</figcaption></figure>`).join('');
+const lb=document.createElement('div');lb.className='lb';lb.hidden=true;lb.innerHTML='<button class="x" aria-label="Close">×</button><img alt=""><p></p>';document.body.append(lb);
+const shut=()=>{lb.hidden=true};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-full]');if(b){lb.querySelector('img').src=b.dataset.full;lb.querySelector('img').alt=b.dataset.cap;lb.querySelector('p').textContent=b.dataset.cap;lb.hidden=false;lb.querySelector('.x').focus();return}
+ if(!lb.hidden&&(e.target===lb||e.target.closest('.x')))shut()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
+const CASES=[...document.querySelectorAll('.case')];
+document.querySelectorAll('.cnav').forEach(n=>{const i=CASES.findIndex(c=>c.id==='case-'+n.dataset.me),pv=CASES[i-1],nx=CASES[i+1];
+ const nm=c=>c.querySelector('.ct b').textContent.replace(':','');
+ n.innerHTML=(pv?`<a href="#${pv.id}">← ${nm(pv)}</a>`:'<span></span>')+(nx?`<a href="#${nx.id}">${nm(nx)} →</a>`:'<a href="#work">All projects →</a>')});
+let lastY=0;
+function route(){const h=location.hash.slice(1),c=h.startsWith('case-')&&document.getElementById(h);
+ if(c){if(!document.body.classList.contains('reading'))lastY=scrollY;document.body.classList.add('reading');CASES.forEach(a=>a.hidden=a!==c);scrollTo(0,0);document.title=c.querySelector('.ct b').textContent.replace(':','')+' · Meet Shah'}
+ else if(document.body.classList.contains('reading')){document.body.classList.remove('reading');CASES.forEach(a=>a.hidden=true);document.title='Meet Shah';const t=h&&document.getElementById(h);t?t.scrollIntoView():scrollTo(0,lastY)}}
+addEventListener('hashchange',route);route();
+const tabs=[...document.querySelectorAll('#tabs a')];
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)tabs.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+['work','demos','media','research','experience','about'].forEach(id=>spy.observe(document.getElementById(id)));
+const H=[['2026','<strong>3rd place, hardware track, NYU OpenAI Hackathon</strong>'],['Dec 2024','Participant, Avishkar, Government of Maharashtra'],['Apr 2023','Participant, DIPEX state-level exhibition, Mumbai'],['Jan 2023','Formula Bharat, Electric category E18, Coimbatore'],['Oct 2022','Third prize, IC-IOTSIAC idea presentation, TCET'],['2025','CATIA E-SDP, IDEMI – MSME Technology Centre'],['2025','Vehicle counting and detection with computer vision, Itronix Solutions']];
+document.getElementById('hon').innerHTML=H.map(h=>`<div><b>${h[0]}</b><span>${h[1]}</span></div>`).join('');
+}
+</script>
+</body>
+</html>

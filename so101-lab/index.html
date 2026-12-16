@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SO-101 build lab</title>
+<meta name="claude:search" content="An interactive 3D lab for building the open-source SO-101 robot arm. Visitors rotate a 3D model, move each joint with sliders, follow a step-by-step assembly that adds one part at a time, set motor IDs, check the parts list, copy LeRobot commands, try a torque calculator and quiz, and browse a library of docs and courses. Similar to an interactive robot assembly manual or robotics learning sandbox.">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--pan:light-dark(#f3f4f1,#171b22);--ink:light-dark(#111418,#eef1f4);--mute:light-dark(#545b63,#a3abb5);
+--line:light-dark(#dfe2de,#2a313b);--acc:light-dark(#ff6a00,#ff8a3d);--y:#ffd21e;--blue:light-dark(#0a5cff,#5c95ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:20px}
+h1,h2,h3{line-height:1.05;margin:0;font-weight:800}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:18px}
+a{color:var(--blue)}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(4vw,16px)}
+.wrap{max-width:1280px;margin:0 auto}
+header.band{background:var(--y);color:#111418;padding-block:22px}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+header h1{font-size:clamp(34px,5vw,52px)}
+header p{margin:6px 0 0;max-width:62ch}
+header nav{display:flex;gap:16px;flex-wrap:wrap}header nav a{color:#111418;font-weight:600}
+.tiles{display:flex;gap:8px;overflow-x:auto;padding:14px max(4vw,16px);border-bottom:1px solid var(--line);background:var(--pan)}
+.tiles button{flex:none;min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-weight:600;cursor:pointer}
+.tiles button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lab{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0;max-width:1440px;margin:0 auto}
+@media(max-width:900px){.lab{grid-template-columns:minmax(0,1fr)}}
+.view{position:relative;background:var(--pan);border-right:1px solid var(--line);height:min(72vh,640px);min-height:380px}
+#cv{width:100%;height:100%;display:block;touch-action:none}
+.vbar{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:6px}
+.vbar button,.chip{min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:600;font-size:14px;cursor:pointer}
+.vbar button[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+.pick{position:absolute;left:12px;top:12px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px;max-width:70%}
+.pick b{color:var(--acc)}
+.side{padding:20px max(2vw,16px);height:min(72vh,640px);min-height:380px;overflow-y:auto}
+@media(max-width:900px){.side{height:auto}}
+.side h2{font-size:28px;margin-bottom:6px}
+.lead{color:var(--mute);margin:0 0 16px}
+.row{display:grid;grid-template-columns:110px minmax(0,1fr) 52px;gap:10px;align-items:center;margin-bottom:10px}
+.row label{font-weight:600;font-size:15px}.row output{text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
+input[type=range]{width:100%;accent-color:var(--acc);height:32px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.btns button{min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid var(--ink);background:var(--bg);font-weight:600;cursor:pointer}
+.btns button.p{background:var(--ink);color:var(--bg)}
+.steps{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px}
+.steps li button{width:100%;text-align:left;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:center;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;min-height:44px}
+.steps li button span:first-child{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--pan);font-weight:800;font-size:14px}
+.steps li.done span:first-child{background:var(--ink);color:var(--bg)}
+.steps li.cur button{border-color:var(--acc);border-width:2px}
+.steps li.cur span:first-child{background:var(--acc);color:#fff}
+.card{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px;background:var(--bg)}
+.card h3{font-size:19px;margin-bottom:6px}
+.card ul{margin:6px 0 0;padding-left:20px}
+.prog{height:10px;border-radius:9px;background:var(--pan);overflow:hidden;margin:8px 0 4px}.prog i{display:block;height:100%;background:var(--acc)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+.code{position:relative;margin:8px 0 14px}
+pre{background:#111418;color:#e9eef3;padding:14px;border-radius:12px;overflow-x:auto;font:13.5px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:0}
+.code button{position:absolute;top:8px;right:8px;min-height:32px;padding:0 10px;border-radius:8px;border:0;background:var(--y);color:#111;font-weight:700;cursor:pointer}
+.seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:12px;overflow:hidden;margin-bottom:12px}
+.seg button{min-height:40px;padding:0 14px;border:0;background:var(--bg);font-weight:600;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.q{margin-bottom:14px}.q p{font-weight:600;margin:0 0 6px}
+.q button{display:block;width:100%;text-align:left;min-height:44px;margin-bottom:6px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
+.q button.ok{background:#00a05a;color:#fff;border-color:#00a05a}.q button.no{background:#e6261f;color:#fff;border-color:#e6261f}
+.big{font-size:44px;font-weight:800;color:var(--acc);line-height:1}
+.bar{height:16px;border-radius:9px;background:var(--pan);overflow:hidden;margin:8px 0}.bar i{display:block;height:100%}
+.road{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;counter-reset:r}
+.road div{border-top:4px solid var(--ink);padding-top:10px}
+.road b{display:block;font-size:18px}
+.lib{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.lib a{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--bg)}
+.lib a:hover{border-color:var(--acc)}
+.lib small{color:var(--acc);font-weight:700;font-size:13px}.lib b{display:block;font-size:18px;margin:2px 0 4px}.lib span{color:var(--mute);font-size:15px}
+.pan{background:var(--pan)}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+.loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.row{grid-template-columns:90px minmax(0,1fr) 44px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<div><h1>SO-101 build lab</h1><p>Learn the SO-101 arm by building one: rotate it, move every joint, assemble it part by part, set up the motors and run it with LeRobot.</p></div>
+<nav><a href="#lab">Lab</a><a href="#roadmap">Roadmap</a><a href="#library">Library</a></nav>
+</div></header>
+
+<div class="tiles" id="lab" role="toolbar" aria-label="Lab modes"></div>
+<div class="lab">
+<div class="view">
+<canvas id="cv" aria-label="3D model of the SO-101 robot arm. Drag to rotate, scroll to zoom, click a part to name it."></canvas>
+<div class="loading" id="ld">Loading 3D viewer…</div>
+<div class="pick" id="pick">Drag to rotate · scroll to zoom · click any part</div>
+<div class="vbar">
+<button id="v34">3/4</button><button id="vf">Front</button><button id="vs">Side</button><button id="vt">Top</button>
+<button id="rot" aria-pressed="false">Auto-rotate</button><button id="exp" aria-pressed="false">Exploded</button>
+</div>
+</div>
+<div class="side" id="side"></div>
+</div>
+
+<section class="band" id="roadmap"><div class="wrap">
+<h2>From parts to a robot that learns</h2>
+<div class="road" id="road"></div>
+</div></section>
+
+<section class="band pan" id="library"><div class="wrap">
+<h2>Library</h2>
+<p class="lead">Official guides, code and courses. Everything here is free, and each link opens on the creator's site.</p>
+<div class="lib" id="lib"></div>
+</div></section>
+
+<footer class="band" style="padding-block:22px"><div class="wrap">Built by Meet Shah, NYU Tandon. Steps follow the Hugging Face LeRobot SO-101 guide and TheRobotStudio SO-ARM100 repository. An independent learning page, not affiliated with either.</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+/* ---------- data ---------- */
+const J=[
+{k:'pan',n:'Shoulder pan',id:1,min:-110,max:110,lr:'1/191'},
+{k:'lift',n:'Shoulder lift',id:2,min:-100,max:100,lr:'1/345'},
+{k:'elbow',n:'Elbow flex',id:3,min:-150,max:150,lr:'1/191'},
+{k:'wflex',n:'Wrist flex',id:4,min:-100,max:100,lr:'1/147'},
+{k:'roll',n:'Wrist roll',id:5,min:-160,max:160,lr:'1/147'},
+{k:'grip',n:'Gripper',id:6,min:0,max:60,lr:'1/147'}];
+const PRE={Upright:{pan:0,lift:0,elbow:0,wflex:0,roll:0,grip:10},Rest:{pan:0,lift:85,elbow:-160,wflex:-70,roll:0,grip:0},Reach:{pan:-20,lift:55,elbow:35,wflex:30,roll:0,grip:40},Scoop:{pan:35,lift:40,elbow:70,wflex:50,roll:90,grip:8},Wave:{pan:60,lift:-20,elbow:-60,wflex:-40,roll:0,grip:50}};
+const STEPS=[
+{t:'Prepare the parts',d:'Print the parts in PLA+ (0.2 mm layers, 15% infill, supports). Remove support material with a small screwdriver. Set every motor ID first (see Motors), then put one 3-pin cable in each motor.',p:['base']},
+{t:'Joint 1: base motor',d:'Fit both horns on motor 1, top horn with an M3×6 screw. Seat motor 1 in the base with 4 M2×6 screws (2 top, 2 bottom). Slide on the motor holder and fix it with 2 M2×6 screws.',p:['m1']},
+{t:'Shoulder',d:'Attach the shoulder part with 4 M3×6 screws on top and 4 on the bottom, then add the shoulder motor holder.',p:['shoulder']},
+{t:'Joint 2: shoulder lift motor',d:'Fit both horns on motor 2 (M3×6 on top). Slide motor 2 in from the top and fasten with 4 M2×6 screws.',p:['m2']},
+{t:'Upper arm',d:'Attach the upper arm to motor 2 with 4 M3×6 screws on each side.',p:['upper']},
+{t:'Joint 3: elbow motor',d:'Fit both horns on motor 3. Insert it at the top of the upper arm and fasten with 4 M2×6 screws.',p:['m3']},
+{t:'Forearm',d:'Connect the forearm to motor 3 with 4 M3×6 screws on each side.',p:['fore']},
+{t:'Joint 4: wrist flex motor',d:'Fit both horns on motor 4. Slide on motor holder 4, slide in motor 4 and fasten with 4 M2×6 screws.',p:['m4']},
+{t:'Joint 5: wrist roll',d:'Put motor 5 in the wrist holder with 2 M2×6 screws at the front, fit one horn (M3×6), then fix the wrist to motor 4 with 4 M3×6 screws per side.',p:['wrist','m5']},
+{t:'Gripper body',d:'Attach the gripper to motor 5 through the wrist horn with 4 M3×6 screws.',p:['gbody','jawF']},
+{t:'Joint 6: gripper motor',d:'Insert the gripper motor and fix it with 2 M2×6 screws per side. Fit both horns (M3×6 on top).',p:['m6']},
+{t:'Gripper claw',d:'Install the moving claw with 4 M3×6 screws per side. On the leader arm this is the trigger handle instead.',p:['jaw']},
+{t:'Wire and power',d:'Daisy-chain the motors with the 3-pin cables and connect shoulder pan (ID 1) to the controller board. Plug in the 5 V supply and USB-C. On a Waveshare board, set both jumpers to B (USB).',p:['board']}];
+const NAMES={base:'Base',m1:'Motor 1 · shoulder pan',shoulder:'Shoulder bracket',m2:'Motor 2 · shoulder lift',upper:'Upper arm',m3:'Motor 3 · elbow flex',fore:'Forearm',m4:'Motor 4 · wrist flex',wrist:'Wrist holder',m5:'Motor 5 · wrist roll',gbody:'Gripper body',jawF:'Fixed jaw',m6:'Motor 6 · gripper',jaw:'Moving claw',board:'Motor controller board'};
+const BOM=[['STS3215 servo, 7.4 V','6 × 1/345','6 (3 × 1/147, 2 × 1/191, 1 × 1/345)','about $13.89 each'],['Motor control board','1','1','about $10.60'],['USB-C cable','1','1','about $7'],['5 V power supply','1','1','about $10'],['Table clamps','2','2','about $5'],['Phillips screwdriver set (#0, #1)','1','shared','about $6'],['3D-printed parts (PLA+)','1 set','1 set','filament']];
+const CMD=[
+['Install LeRobot with Feetech support','pip install -e ".[feetech]"\n# or, from PyPI:\npip install \'lerobot[feetech]\''],
+['Find each arm\'s USB port','lerobot-find-port\n# Linux: give access to the ports\nsudo chmod 666 /dev/ttyACM0\nsudo chmod 666 /dev/ttyACM1'],
+['Set motor IDs and baudrate (one motor at a time)','lerobot-setup-motors \\\n    --robot.type=so101_follower \\\n    --robot.port=/dev/ttyACM0\n\nlerobot-setup-motors \\\n    --teleop.type=so101_leader \\\n    --teleop.port=/dev/ttyACM1'],
+['Calibrate both arms','lerobot-calibrate \\\n    --robot.type=so101_follower \\\n    --robot.port=/dev/ttyACM0 \\\n    --robot.id=my_follower_arm\n\nlerobot-calibrate \\\n    --teleop.type=so101_leader \\\n    --teleop.port=/dev/ttyACM1 \\\n    --teleop.id=my_leader_arm'],
+['Teleoperate with two cameras','lerobot-teleoperate \\\n    --robot.type=so101_follower \\\n    --robot.port=/dev/ttyACM0 \\\n    --robot.id=my_follower_arm \\\n    --robot.cameras="{ wrist: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30}, top: {type: opencv, index_or_path: 1, width: 640, height: 480, fps: 30}}" \\\n    --teleop.type=so101_leader \\\n    --teleop.port=/dev/ttyACM1 \\\n    --teleop.id=my_leader_arm \\\n    --display_data=true'],
+['Record demonstrations','lerobot-record \\\n    --robot.type=so101_follower \\\n    --robot.port=/dev/ttyACM0 \\\n    --robot.id=my_follower_arm \\\n    --robot.cameras="{ wrist: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30}, top: {type: opencv, index_or_path: 1, width: 640, height: 480, fps: 30}}" \\\n    --teleop.type=so101_leader \\\n    --teleop.port=/dev/ttyACM1 \\\n    --teleop.id=my_leader_arm \\\n    --display_data=true \\\n    --dataset.repo_id=${HF_USER}/record-test \\\n    --dataset.num_episodes=5 \\\n    --dataset.single_task="Grab the black cube"'],
+['Train an ACT policy','lerobot-train \\\n  --dataset.repo_id=${HF_USER}/record-test \\\n  --policy.type=act \\\n  --output_dir=outputs/train/act_so101_test \\\n  --job_name=act_so101_test \\\n  --policy.device=cuda \\\n  --policy.repo_id=${HF_USER}/my_policy'],
+['Run the trained policy','lerobot-rollout \\\n  --strategy.type=base \\\n  --policy.path=${HF_USER}/my_policy \\\n  --robot.type=so101_follower \\\n  --robot.port=/dev/ttyACM0 \\\n  --robot.id=my_follower_arm \\\n  --robot.cameras="{ wrist: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30}, top: {type: opencv, index_or_path: 1, width: 640, height: 480, fps: 30}}" \\\n  --task="Grab the black cube" \\\n  --duration=60']];
+const QZ=[
+['How many STS3215 motors does one SO-101 arm use?',['4','5','6','7'],2],
+['Which gear ratio do all six follower motors use?',['1/147','1/191','1/345','1/100'],2],
+['On the leader arm, which joint keeps the strong 1/345 gearing?',['Shoulder pan','Shoulder lift','Elbow flex','Gripper'],1],
+['What ID does the gripper motor get?',['1','4','5','6'],3],
+['Why connect only one motor at a time when setting IDs?',['To save power','Every new motor ships with ID 1, so they would clash','The board has one port','To calibrate it'],1],
+['Which screw fixes a horn to a motor?',['M2×6','M3×6','M4×10','M3×12'],1],
+['During calibration you first put every joint…',['At its lowest limit','In the middle of its range','At its highest limit','Anywhere'],1],
+['What does ACT stand for in LeRobot?',['Adaptive Control Toolkit','Action Chunking Transformer','Arm Calibration Tool','Actor Critic Trainer'],1]];
+const ROAD=[['Print and gather','Print parts in PLA+, order 12 servos, boards, cables and clamps.'],['Set motor IDs','Give each motor a unique ID 1 to 6 before it goes into the arm.'],['Assemble','Build joint by joint from the base to the gripper, then wire the chain.'],['Calibrate','Mid-range, then sweep every joint so LeRobot learns its limits.'],['Teleoperate','Move the leader arm, the follower copies it at 30 fps.'],['Record and train','Record demonstrations with cameras, train an ACT policy.'],['Deploy','Let the policy run the follower arm on its own.']];
+const LIB=[
+['Guide','SO-101 assembly and setup','Hugging Face LeRobot docs: motors, assembly, calibration.','https://huggingface.co/docs/lerobot/main/en/so101'],
+['Hardware','SO-ARM100 / SO-101 repository','STL files, BOM, print settings and kit vendors from TheRobotStudio.','https://github.com/TheRobotStudio/SO-ARM100'],
+['Guide','Imitation learning on real robots','Teleoperate, record a dataset, train and run a policy.','https://huggingface.co/docs/lerobot/main/en/il_robots'],
+['Code','LeRobot on GitHub','The open-source library behind every command on this page.','https://github.com/huggingface/lerobot'],
+['Robot','LeKiwi mobile base','Put the SO-101 on a 3-wheel omnidirectional base.','https://huggingface.co/docs/lerobot/main/en/lekiwi'],
+['Datasets','LeRobot datasets on the Hub','Browse thousands of community robot demonstrations.','https://huggingface.co/datasets?other=LeRobot'],
+['Simulation','MuJoCo','Physics engine for testing arms and policies before the real robot.','https://mujoco.org/'],
+['Course','Hugging Face robotics course','Free course on robot learning with LeRobot.','https://huggingface.co/learn'],
+['Course','Modern Robotics (Northwestern)','Free book and videos: kinematics, dynamics, control.','https://modernrobotics.northwestern.edu/']];
+const MODES=[['explore','Explore'],['assemble','Assemble'],['motors','Motors and wiring'],['parts','Parts'],['code','Code it'],['calc','Torque check'],['quiz','Quiz']];
+
+/* ---------- static sections ---------- */
+const $=id=>document.getElementById(id);
+$('road').innerHTML=ROAD.map((r,i)=>`<div><b>${i+1}. ${r[0]}</b><span>${r[1]}</span></div>`).join('');
+$('lib').innerHTML=LIB.map(l=>`<a href="${l[3]}"><small>${l[0]}</small><b>${l[1]}</b><span>${l[2]}</span></a>`).join('');
+$('lab').innerHTML=MODES.map(m=>`<button id="t-${m[0]}" data-m="${m[0]}" aria-pressed="false">${m[1]}</button>`).join('');
+
+/* ---------- state ---------- */
+const S={mode:'explore',arm:'follower',step:STEPS.length-1,q:{},pose:{...PRE.Upright}};
+let three=null;
+
+/* ---------- 3D ---------- */
+function build(){
+ if(!window.THREE){$('ld').textContent='The 3D viewer could not load. Everything else on the page still works.';return}
+ $('ld').remove();
+ const cv=$('cv'),R=new THREE.WebGLRenderer({canvas:cv,antialias:true});
+ R.setPixelRatio(Math.min(devicePixelRatio,2));
+ const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,1,0.1,500);
+ cam.position.set(34,30,40);
+ const oc=new THREE.OrbitControls(cam,cv);oc.target.set(0,14,0);oc.enableDamping=true;oc.update();
+ sc.add(new THREE.HemisphereLight(0xffffff,0x888888,0.85));
+ const dl=new THREE.DirectionalLight(0xffffff,0.75);dl.position.set(20,40,25);sc.add(dl);
+ const grid=new THREE.GridHelper(60,30,0x999999,0xcccccc);grid.material.opacity=.35;grid.material.transparent=true;sc.add(grid);
+ const MAT={w:new THREE.MeshStandardMaterial({color:0xf4f4f0,roughness:.55}),k:new THREE.MeshStandardMaterial({color:0x1d2228,roughness:.4,metalness:.2}),
+  y:new THREE.MeshStandardMaterial({color:0xffd21e,roughness:.5}),g:new THREE.MeshStandardMaterial({color:0x1f7a46,roughness:.6})};
+ const parts={};
+ const box=(key,par,w,h,d,x,y,z,m)=>{const me=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),(m||MAT.w).clone());me.position.set(x,y,z);me.userData.k=key;par.add(me);(parts[key]=parts[key]||[]).push(me);return me};
+ const servo=(key,par,x,y,z,ax)=>{const g=new THREE.Group();g.position.set(x,y,z);par.add(g);
+  const dims=ax==='z'?[3.5,2.4,4.5]:ax==='x'?[4.5,2.4,3.5]:[2.4,4.5,3.5];
+  box(key,g,...dims,0,0,0,MAT.k);
+  const hz=new THREE.Mesh(new THREE.CylinderGeometry(1,1,.4,20),MAT.y.clone());hz.userData.k=key;
+  if(ax==='z'){hz.rotation.x=Math.PI/2;hz.position.z=2.45}else if(ax==='x'){hz.rotation.z=Math.PI/2;hz.position.x=2.45}else{hz.position.y=2.45}
+  g.add(hz);parts[key].push(hz);return g};
+ const root=new THREE.Group();sc.add(root);
+ box('base',root,13,1,13,0,.5,0);box('base',root,7,5,7,0,3.5,0);
+ servo('m1',root,0,4.2,0,'y');
+ box('board',root,6,.5,4.5,11,.25,5,MAT.g);
+ const pan=new THREE.Group();pan.position.y=6.9;root.add(pan);
+ box('shoulder',pan,5.5,3,5.5,0,1.5,0);
+ const sh=new THREE.Group();sh.position.y=5;pan.add(sh);servo('m2',sh,0,0,0,'z');
+ const lift=new THREE.Group();lift.position.y=5;pan.add(lift);
+ box('upper',lift,3,11.6,1.2,0,5.8,1.9);box('upper',lift,3,11.6,1.2,0,5.8,-1.9);
+ const el=new THREE.Group();el.position.y=11.6;lift.add(el);servo('m3',el,0,0,0,'z');
+ const elbow=new THREE.Group();el.add(elbow);
+ box('fore',elbow,2.6,13.5,2.4,0,6.75,0);
+ const wr=new THREE.Group();wr.position.y=13.5;elbow.add(wr);servo('m4',wr,0,0,0,'z');
+ const wflex=new THREE.Group();wr.add(wflex);
+ box('wrist',wflex,3.2,3.2,3.2,0,2.6,0);servo('m5',wflex,0,5,0,'y');
+ const roll=new THREE.Group();roll.position.y=7.5;wflex.add(roll);
+ box('gbody',roll,4,4.4,3,0,2.2,0);servo('m6',roll,2.8,2.2,0,'z');
+ box('jawF',roll,.8,6,2.2,-1.4,7.2,0);
+ const jw=new THREE.Group();jw.position.set(1.4,4.4,0);roll.add(jw);
+ box('jaw',jw,.8,6,2.2,0,3,0);
+ const G={pan,lift,elbow,wflex,roll,jw};
+ const off={pan:0,lift:0,elbow:0,wflex:0,roll:0,jw:0};
+ function pose(p){G.pan.rotation.y=p.pan*Math.PI/180;G.lift.rotation.z=p.lift*Math.PI/180;G.elbow.rotation.z=p.elbow*Math.PI/180;G.wflex.rotation.z=p.wflex*Math.PI/180;G.roll.rotation.y=p.roll*Math.PI/180;G.jw.rotation.z=-p.grip*Math.PI/180}
+ function explode(on){const e=on?1:0;pan.position.y=6.9+e*3;lift.position.y=5+e*2;el.position.y=11.6+e*3;wr.position.y=13.5+e*3;roll.position.y=7.5+e*3}
+ function vis(){const show=S.mode==='assemble'?S.step:STEPS.length-1;
+  STEPS.forEach((s,i)=>s.p.forEach(k=>parts[k].forEach(m=>{m.visible=i<=show;m.material.emissive&&m.material.emissive.setHex(S.mode==='assemble'&&i===show?0xff6a00:0);m.material.emissiveIntensity=.55})));
+  const lead=S.arm==='leader';parts.jaw.forEach(m=>m.material.color.setHex(lead?0xff6a00:0xf4f4f0))}
+ function size(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+ const ro=new ResizeObserver(size);ro.observe(cv);size();
+ const ray=new THREE.Raycaster(),mv=new THREE.Vector2();let down=null;
+ cv.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);
+ cv.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>5)return;const r=cv.getBoundingClientRect();
+  mv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mv,cam);
+  const hit=ray.intersectObjects(sc.children,true).find(h=>h.object.visible&&h.object.userData.k);
+  const pk=$('pick');pk.textContent='';if(hit){const b=document.createElement('b');b.textContent=NAMES[hit.object.userData.k];pk.append(b);const si=STEPS.findIndex(s=>s.p.includes(hit.object.userData.k));pk.append(` · added in step ${si+1}`)}else pk.textContent='Click any part to name it'});
+ let cur={...S.pose};
+ function loop(){requestAnimationFrame(loop);for(const k in cur)cur[k]+=(S.pose[k]-cur[k])*.12;pose(cur);oc.update();R.render(sc,cam)}
+ loop();
+ const views={v34:[34,30,40],vf:[0,16,58],vs:[58,16,0],vt:[0.01,62,0.01]};
+ for(const k in views)$(k).onclick=()=>{cam.position.set(...views[k]);oc.target.set(0,14,0);oc.update()};
+ $('rot').onclick=e=>{oc.autoRotate=!oc.autoRotate;e.currentTarget.setAttribute('aria-pressed',oc.autoRotate)};
+ $('exp').onclick=e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',on);explode(on)};
+ three={vis};vis();
+}
+
+/* ---------- panels ---------- */
+const armSeg=()=>`<div class="seg"><button data-arm="follower" aria-pressed="${S.arm==='follower'}">Follower arm</button><button data-arm="leader" aria-pressed="${S.arm==='leader'}">Leader arm</button></div>`;
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const P={
+explore:()=>`<h2>Explore</h2><p class="lead">Move each joint, or pick a pose. Joint limits here are approximate.</p>
+${J.map(j=>`<div class="row"><label for="j-${j.k}">${j.n}</label><input type="range" id="j-${j.k}" data-j="${j.k}" min="${j.min}" max="${j.max}" value="${S.pose[j.k]}"><output id="o-${j.k}">${S.pose[j.k]}°</output></div>`).join('')}
+<div class="btns">${Object.keys(PRE).map(p=>`<button data-pre="${p}">${p}</button>`).join('')}</div>
+<div class="card"><h3>Six joints, six motors</h3>Each joint is driven by one Feetech STS3215 serial bus servo. The motors are daisy-chained, and LeRobot talks to all six over one USB port by their IDs, 1 at the base to 6 at the gripper.</div>`,
+assemble:()=>{const s=STEPS[S.step];return `<h2>Assemble</h2><p class="lead">Step ${S.step+1} of ${STEPS.length}. The new part glows orange.</p>
+<div class="prog"><i style="width:${(S.step+1)/STEPS.length*100}%"></i></div>
+<div class="card"><h3>${S.step+1}. ${s.t}</h3>${s.d}</div>
+<div class="btns"><button id="aprev">Back</button><button class="p" id="anext">Next part</button><button id="aauto">Auto build</button><button id="afin">Show finished</button></div>
+<ol class="steps">${STEPS.map((x,i)=>`<li class="${i<S.step?'done':i===S.step?'cur':''}"><button data-st="${i}"><span>${i+1}</span><span>${x.t}</span></button></li>`).join('')}</ol>`},
+motors:()=>`<h2>Motors and wiring</h2><p class="lead">Do this before assembly. Every new motor ships with ID 1, so connect them one at a time.</p>${armSeg()}
+<div class="scroll"><table class="stack"><thead><tr><th>ID</th><th>Joint</th><th>Gear ratio</th></tr></thead><tbody>
+${J.map(j=>`<tr><td><b>${j.id}</b></td><td>${j.n}</td><td>${S.arm==='leader'?j.lr:'1/345'}</td></tr>`).join('')}</tbody></table></div>
+<p class="lead" style="margin-top:10px">${S.arm==='leader'?'The leader mixes ratios: lighter 1/147 and 1/191 gearing makes it easy to move by hand, while shoulder lift keeps 1/345 to hold the arm up.':'The follower uses 1/345 everywhere for maximum torque.'}</p>
+<div class="card"><h3>Setting IDs</h3><ul><li>Run <code>lerobot-setup-motors</code> (see Code it).</li><li>It asks for the gripper first, then wrist roll, and works down to shoulder pan.</li><li>Before each Enter, check: power supply on, USB to the board, 3-pin cable to the one motor.</li><li>IDs and baudrate are written to the motor's memory, so you only do this once.</li></ul></div>
+<div class="card"><h3>Wiring</h3><ul><li>Daisy-chain motor to motor with the 3-pin cables.</li><li>Connect shoulder pan (ID 1) to the controller board.</li><li>5 V supply into the board, USB-C to the computer.</li><li>Waveshare board: both jumpers on channel B (USB).</li></ul></div>`,
+parts:()=>`<h2>Parts</h2><p class="lead">Per arm. A full leader and follower set comes to about $230 before printing, from TheRobotStudio's list. Prices vary by vendor.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Part</th><th>Follower</th><th>Leader</th><th>Price</th></tr></thead><tbody>${BOM.map(b=>`<tr>${b.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+<div class="card" style="margin-top:12px"><h3>Screws you'll use</h3><ul><li><b>M2×6</b>: motors into their holders and housings</li><li><b>M3×6</b>: horns onto motors, and links onto horns</li></ul></div>
+<div class="card"><h3>Print settings</h3>PLA+, 0.4 mm nozzle at 0.2 mm layers, 15% infill, supports everywhere except steep slopes and horizontal screw holes. Print the gauge parts first to check your printer's accuracy.</div>`,
+code:()=>`<h2>Code it</h2><p class="lead">The LeRobot commands, in order. Replace the ports with what <code>lerobot-find-port</code> prints (macOS looks like /dev/tty.usbmodem…).</p>
+${CMD.map((c,i)=>`<h3 style="font-size:17px;margin-top:14px">${i+1}. ${c[0]}</h3><div class="code"><pre id="c${i}">${esc(c[1])}</pre><button data-cp="${i}">Copy</button></div>`).join('')}`,
+calc:()=>`<h2>Torque check</h2><p class="lead">Can the shoulder hold the load with the arm stretched out? A rough static check.</p>
+<div class="row"><label for="cm">Payload</label><input type="range" id="cm" min="0" max="800" step="10" value="${S.cm??200}"><output id="cmo"></output></div>
+<div class="row"><label for="cr">Reach</label><input type="range" id="cr" min="10" max="35" value="${S.cr??28}"><output id="cro"></output></div>
+<div class="row"><label for="ca">Arm mass</label><input type="range" id="ca" min="100" max="600" step="10" value="${S.ca??350}"><output id="cao"></output></div>
+<div class="card"><div class="big" id="ct"></div><div>needed at the shoulder (kg·cm)</div><div class="bar"><i id="cb"></i></div><div id="cmsg"></div></div>
+<p class="lead">Torque = (payload × reach) + (arm mass × reach ÷ 2). Compared with about 19.5 kg·cm stall torque for a 7.4 V STS3215; aim to stay under half of it for continuous holding.</p>`,
+quiz:()=>{const n=Object.keys(S.q).length,ok=Object.entries(S.q).filter(([i,a])=>QZ[i][2]===a).length;return `<h2>Quiz</h2><p class="lead">${n<QZ.length?`${n} of ${QZ.length} answered`:`You scored ${ok} of ${QZ.length}.`}</p>
+${QZ.map((q,i)=>`<div class="q"><p>${i+1}. ${q[0]}</p>${q[1].map((o,j)=>`<button data-q="${i}" data-a="${j}" class="${S.q[i]===undefined?'':j===q[2]?'ok':S.q[i]===j?'no':''}">${o}</button>`).join('')}</div>`).join('')}
+<div class="btns"><button id="qr">Start over</button></div>`}};
+
+function render(){
+ document.querySelectorAll('.tiles button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.mode));
+ $('side').innerHTML=P[S.mode]();
+ if(S.mode==='calc')calc();
+ three&&three.vis();
+}
+function calc(){const m=+$('cm').value,r=+$('cr').value,a=+$('ca').value;S.cm=m;S.cr=r;S.ca=a;
+ $('cmo').textContent=m+' g';$('cro').textContent=r+' cm';$('cao').textContent=a+' g';
+ const t=(m*r+a*r/2)/1000,pct=Math.min(100,t/19.5*100);$('ct').textContent=t.toFixed(1);
+ const c=pct<50?'#00a05a':pct<85?'#ffb400':'#e6261f';const b=$('cb');b.style.width=pct+'%';b.style.background=c;
+ $('cmsg').textContent=pct<50?'Comfortable for continuous holding.':pct<85?'It will hold, but the motor will run warm. Pull the load closer.':'Too much: expect stalling or overheating.'}
+let auto=null;
+function setMode(m){if(!P[m])return;S.mode=m;if(m==='assemble'&&S.step===STEPS.length-1)S.step=0;clearInterval(auto);render()}
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(d.m){location.hash=d.m;setMode(d.m)}
+ else if(d.pre){S.pose={...PRE[d.pre]};render()}
+ else if(d.st!==undefined){clearInterval(auto);S.step=+d.st;render()}
+ else if(d.arm){S.arm=d.arm;render()}
+ else if(d.q!==undefined){if(S.q[d.q]===undefined){S.q[d.q]=+d.a;render()}}
+ else if(d.cp!==undefined){navigator.clipboard?.writeText(CMD[d.cp][1]).then(()=>{t.textContent='Copied'},()=>{t.textContent='Select and copy'}).catch(()=>{})}
+ else if(t.id==='anext'){clearInterval(auto);S.step=Math.min(STEPS.length-1,S.step+1);render()}
+ else if(t.id==='aprev'){clearInterval(auto);S.step=Math.max(0,S.step-1);render()}
+ else if(t.id==='afin'){clearInterval(auto);S.step=STEPS.length-1;render()}
+ else if(t.id==='aauto'){clearInterval(auto);S.step=0;render();auto=setInterval(()=>{if(S.step>=STEPS.length-1||S.mode!=='assemble')return clearInterval(auto);S.step++;render()},1400)}
+ else if(t.id==='qr'){S.q={};render()}
+});
+document.addEventListener('input',e=>{const t=e.target;
+ if(t.dataset.j){S.pose[t.dataset.j]=+t.value;$('o-'+t.dataset.j).textContent=t.value+'°'}
+ else if(['cm','cr','ca'].includes(t.id))calc()});
+document.addEventListener('keydown',e=>{if(S.mode!=='assemble'||e.target.matches('input'))return;if(e.key==='ArrowRight')$('anext')?.click();if(e.key==='ArrowLeft')$('aprev')?.click()});
+const fromHash=()=>{const h=location.hash.slice(1);if(P[h])setMode(h)};
+addEventListener('hashchange',fromHash);
+fromHash();render();
+try{build()}catch(err){const l=$('ld');if(l)l.textContent='The 3D viewer could not start on this device.'}
+}
+</script>
+</body>
+</html>
